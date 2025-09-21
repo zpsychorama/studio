@@ -16,6 +16,7 @@ import { emailTemplate } from '@/lib/email-template';
 const SendBulkEmailInputSchema = z.object({
   subject: z.string().describe('The subject line of the email.'),
   body: z.string().describe('The main content/body of the email.'),
+  companyIds: z.array(z.string()).describe('An array of company IDs to send the email to.'),
 });
 export type SendBulkEmailInput = z.infer<typeof SendBulkEmailInputSchema>;
 
@@ -51,12 +52,21 @@ const sendBulkEmailFlow = ai.defineFlow(
     inputSchema: SendBulkEmailInputSchema,
     outputSchema: SendBulkEmailOutputSchema,
   },
-  async ({ subject, body }) => {
+  async ({ subject, body, companyIds }) => {
     try {
       const allCompanies = companies;
+      const targetCompanies = allCompanies.filter(c => companyIds.includes(c.id));
       let sentCount = 0;
+      
+      if (targetCompanies.length === 0) {
+        return {
+            success: false,
+            sentCount: 0,
+            message: "No se ha seleccionado ninguna empresa de destino."
+        }
+      }
 
-      for (const company of allCompanies) {
+      for (const company of targetCompanies) {
         // We'll generate a fake email address for simulation purposes.
         const emailAddress = `${company.name.toLowerCase().replace(/[\s.]/g, '')}@example.com`;
         
@@ -72,7 +82,7 @@ const sendBulkEmailFlow = ai.defineFlow(
       return {
         success: true,
         sentCount,
-        message: `Se enviaron correos electrónicos a ${sentCount} de ${allCompanies.length} empresas.`,
+        message: `Se enviaron correos electrónicos a ${sentCount} de ${targetCompanies.length} empresas seleccionadas.`,
       };
     } catch (error: any) {
         console.error("Failed to send bulk email:", error);
