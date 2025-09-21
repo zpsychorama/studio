@@ -59,33 +59,33 @@ export default function ReportsPage() {
     <div className="space-y-6">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Reports</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Informes</h1>
           <p className="text-muted-foreground">
-            A complete log of all your financial activities.
+            Un registro completo de todas tus actividades financieras.
           </p>
         </div>
         <Button onClick={handleDownloadCsv}>
           <Download className="mr-2 h-4 w-4" />
-          Download CSV
+          Descargar CSV
         </Button>
       </header>
 
       <Card>
         <CardHeader>
-          <CardTitle>All Transactions</CardTitle>
+          <CardTitle>Todas las Transacciones</CardTitle>
           <CardDescription>
-            Browse through your entire transaction history.
+            Navega a través de todo tu historial de transacciones.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Description</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead>Descripción</TableHead>
+                <TableHead>Categoría</TableHead>
+                <TableHead>Fecha</TableHead>
+                <TableHead>Tipo</TableHead>
+                <TableHead className="text-right">Monto</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -98,7 +98,7 @@ export default function ReportsPage() {
                   <TableCell>{t.date}</TableCell>
                   <TableCell>
                     <Badge variant={t.type === 'revenue' ? 'secondary' : 'outline'}>
-                      {t.type}
+                      {t.type === 'revenue' ? 'Ingreso' : 'Gasto'}
                     </Badge>
                   </TableCell>
                   <TableCell className={`text-right font-medium ${t.type === 'revenue' ? 'text-green-600' : 'text-red-600'}`}>

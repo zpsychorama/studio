@@ -29,17 +29,17 @@ export function RecentTransactions() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Transactions</CardTitle>
-        <CardDescription>A list of your most recent income and expenses.</CardDescription>
+        <CardTitle>Transacciones Recientes</CardTitle>
+        <CardDescription>Una lista de tus ingresos y gastos más recientes.</CardDescription>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Description</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead className='text-right'>Amount</TableHead>
+              <TableHead>Descripción</TableHead>
+              <TableHead>Categoría</TableHead>
+              <TableHead>Fecha</TableHead>
+              <TableHead className='text-right'>Monto</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

@@ -27,17 +27,17 @@ const menuItems = [
   {
     href: '/dashboard',
     icon: LayoutDashboard,
-    label: 'Dashboard',
+    label: 'Panel de control',
   },
   {
     href: '/reports',
     icon: BarChart3,
-    label: 'Reports',
+    label: 'Informes',
   },
   {
     href: '/calendar',
     icon: CalendarDays,
-    label: 'Calendar',
+    label: 'Calendario',
   },
 ];
 
@@ -90,7 +90,7 @@ export default function AppSidebar() {
                 <SidebarMenuButton
                   asChild
                   isActive={pathname === '/settings'}
-                  tooltip={{ children: 'Settings' }}
+                  tooltip={{ children: 'Configuración' }}
                   className={cn(
                       "justify-start",
                       pathname === '/settings' && "bg-sidebar-accent text-sidebar-accent-foreground"
@@ -98,7 +98,7 @@ export default function AppSidebar() {
                 >
                   <a>
                     <Settings />
-                    <span>Settings</span>
+                    <span>Configuración</span>
                   </a>
                 </SidebarMenuButton>
               </Link>
@@ -110,7 +110,7 @@ export default function AppSidebar() {
                 <AvatarFallback>AD</AvatarFallback>
             </Avatar>
             <div className='overflow-hidden'>
-                <p className="font-semibold text-sidebar-accent-foreground text-sm truncate">Admin User</p>
+                <p className="font-semibold text-sidebar-accent-foreground text-sm truncate">Usuario Admin</p>
                 <p className="text-xs text-muted-foreground truncate">admin@bizboard.com</p>
             </div>
         </div>

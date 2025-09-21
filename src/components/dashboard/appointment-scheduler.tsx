@@ -4,6 +4,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { Calendar } from '@/components/ui/calendar';
 import { appointments } from '@/lib/data';
 import { isSameDay, format } from 'date-fns';
+import { es } from 'date-fns/locale';
 import { SuggestTimesDialog } from '@/components/ai/suggest-times-dialog';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '../ui/scroll-area';
@@ -16,8 +17,8 @@ export function AppointmentScheduler() {
   return (
     <Card className="h-full flex flex-col">
       <CardHeader>
-        <CardTitle>Appointments</CardTitle>
-        <CardDescription>Manage your schedule and get AI suggestions.</CardDescription>
+        <CardTitle>Citas</CardTitle>
+        <CardDescription>Gestiona tu horario y obtén sugerencias de IA.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col flex-grow space-y-4">
         <Calendar
@@ -25,10 +26,11 @@ export function AppointmentScheduler() {
           selected={date}
           onSelect={setDate}
           className="rounded-md border self-center"
+          locale={es}
         />
         <div className="space-y-2 flex-grow">
           <h3 className="font-semibold text-sm">
-            Appointments for {format(date || new Date(), 'MMMM d, yyyy')}
+            Citas para {format(date || new Date(), "d 'de' MMMM, yyyy", { locale: es })}
           </h3>
           <ScrollArea className="h-48">
             {todaysAppointments.length > 0 ? (
@@ -45,7 +47,7 @@ export function AppointmentScheduler() {
               </div>
             ) : (
               <div className="text-center text-sm text-muted-foreground py-10">
-                No appointments for this day.
+                No hay citas para este día.
               </div>
             )}
           </ScrollArea>

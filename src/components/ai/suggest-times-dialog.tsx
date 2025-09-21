@@ -29,10 +29,11 @@ import { suggestAppointmentTimes, SuggestAppointmentTimesOutput } from '@/ai/flo
 import { appointments } from '@/lib/data';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 const formSchema = z.object({
-  preferences: z.string().min(10, 'Please describe your preferences in more detail.'),
-  appointmentDuration: z.coerce.number().min(5, 'Duration must be at least 5 minutes.'),
+  preferences: z.string().min(10, 'Por favor describe tus preferencias con más detalle.'),
+  appointmentDuration: z.coerce.number().min(5, 'La duración debe ser de al menos 5 minutos.'),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -46,7 +47,7 @@ export function SuggestTimesDialog() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      preferences: 'Prefers morning slots, but flexible in the afternoon. Avoid lunch hours (12-1pm).',
+      preferences: 'Prefiere horarios de mañana, pero es flexible por la tarde. Evitar horas de almuerzo (12-1pm).',
       appointmentDuration: 30,
     },
   });
@@ -68,7 +69,7 @@ export function SuggestTimesDialog() {
       const response = await suggestAppointmentTimes({ ...data, calendarData });
       setResult(response);
     } catch (e: any) {
-      setError(e.message || 'An unexpected error occurred.');
+      setError(e.message || 'Ocurrió un error inesperado.');
     } finally {
       setLoading(false);
     }
@@ -79,14 +80,14 @@ export function SuggestTimesDialog() {
       <DialogTrigger asChild>
         <Button className="w-full">
           <BrainCircuit className="mr-2" />
-          Suggest Times with AI
+          Sugerir Horarios con IA
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Intelligent Time Suggestions</DialogTitle>
+          <DialogTitle>Sugerencias de Horarios Inteligentes</DialogTitle>
           <DialogDescription>
-            Let our AI find the perfect slot for your next appointment based on your schedule and preferences.
+            Deja que nuestra IA encuentre el horario perfecto para tu próxima cita según tu agenda y preferencias.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -96,9 +97,9 @@ export function SuggestTimesDialog() {
               name="preferences"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Preferences</FormLabel>
+                  <FormLabel>Preferencias</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="e.g., mornings preferred, not on weekends" {...field} />
+                    <Textarea placeholder="ej. mañanas preferidas, no en fines de semana" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -109,16 +110,16 @@ export function SuggestTimesDialog() {
               name="appointmentDuration"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Appointment Duration (minutes)</FormLabel>
+                  <FormLabel>Duración de la Cita (minutos)</FormLabel>
                   <FormControl>
-                    <Input type="number" placeholder="e.g., 30" {...field} />
+                    <Input type="number" placeholder="ej. 30" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
             <Button type="submit" disabled={loading} className="w-full">
-              {loading ? <Loader2 className="animate-spin" /> : 'Find a Time'}
+              {loading ? <Loader2 className="animate-spin" /> : 'Encontrar un Horario'}
             </Button>
           </form>
         </Form>
@@ -126,7 +127,7 @@ export function SuggestTimesDialog() {
           <div className="mt-4 space-y-4">
             <Alert>
               <Sparkles className="h-4 w-4" />
-              <AlertTitle>Suggested Times</AlertTitle>
+              <AlertTitle>Horarios Sugeridos</AlertTitle>
               <AlertDescription className="space-y-2 pt-2">
                 <p className="text-sm text-muted-foreground">{result.reasoning}</p>
                 <ul className="space-y-2">
@@ -134,7 +135,7 @@ export function SuggestTimesDialog() {
                     <li key={index} className="flex items-center gap-2 p-2 rounded-md bg-muted">
                         <Clock className="size-4 text-primary" />
                         <span className="font-medium text-foreground">
-                            {format(new Date(time), "EEE, MMM d, yyyy 'at' h:mm a")}
+                            {format(new Date(time), "EEE, d 'de' MMM, yyyy 'a las' h:mm a", { locale: es })}
                         </span>
                     </li>
                   ))}
@@ -152,7 +153,7 @@ export function SuggestTimesDialog() {
             </div>
         )}
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)}>Close</Button>
+          <Button variant="outline" onClick={() => setOpen(false)}>Cerrar</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

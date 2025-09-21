@@ -4,8 +4,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider } from '@/components/ui/sidebar';
 
 export const metadata: Metadata = {
-  title: 'BizBoard - Your Small Business ERP',
-  description: 'A basic ERP for small businesses with a dashboard showing revenue, expenses, and profit, plus a calendar for appointments.',
+  title: 'BizBoard - Tu ERP para Pequeñas Empresas',
+  description: 'Un ERP básico para pequeñas empresas con un panel de control que muestra ingresos, gastos y ganancias, además de un calendario para citas.',
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

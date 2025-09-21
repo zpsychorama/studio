@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { transactions } from '@/lib/data';
 
 const monthlyData = transactions.reduce((acc, t) => {
-  const month = new Date(t.date).toLocaleString('default', { month: 'short' });
+  const month = new Date(t.date).toLocaleString('es-ES', { month: 'short' });
   if (!acc[month]) {
     acc[month] = { name: month, revenue: 0, expense: 0 };
   }
@@ -23,8 +23,8 @@ export function OverviewChart() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Financial Overview</CardTitle>
-        <CardDescription>Monthly revenue vs. expenses.</CardDescription>
+        <CardTitle>Resumen Financiero</CardTitle>
+        <CardDescription>Ingresos mensuales vs. gastos.</CardDescription>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer width="100%" height={350}>
@@ -50,9 +50,18 @@ export function OverviewChart() {
                 borderRadius: 'var(--radius)',
               }}
               cursor={{ fill: 'hsl(var(--muted))' }}
+              formatter={(value, name) => {
+                const currency = new Intl.NumberFormat('en-US', {
+                  style: 'currency',
+                  currency: 'USD',
+                }).format(value as number);
+                if (name === 'revenue') return [currency, 'Ingresos'];
+                if (name === 'expense') return [currency, 'Gastos'];
+                return [currency, name];
+              }}
             />
-            <Bar dataKey="revenue" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} name="Revenue" />
-            <Bar dataKey="expense" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} name="Expense" />
+            <Bar dataKey="revenue" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} name="revenue" />
+            <Bar dataKey="expense" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} name="expense" />
           </BarChart>
         </ResponsiveContainer>
       </CardContent>

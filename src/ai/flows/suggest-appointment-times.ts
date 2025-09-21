@@ -15,14 +15,14 @@ const SuggestAppointmentTimesInputSchema = z.object({
   calendarData: z
     .string()
     .describe(
-      'User calendar data, including existing appointments and availability.'
+      'Datos del calendario del usuario, incluidas las citas existentes y la disponibilidad.'
     ),
   preferences: z
     .string()
-    .describe('User preferences for appointment times, such as preferred hours and days.'),
+    .describe('Preferencias del usuario para los horarios de las citas, como horas y días preferidos.'),
   appointmentDuration: z
     .number()
-    .describe('The duration of the appointment in minutes.'),
+    .describe('La duración de la cita en minutos.'),
 });
 export type SuggestAppointmentTimesInput = z.infer<
   typeof SuggestAppointmentTimesInputSchema
@@ -31,10 +31,10 @@ export type SuggestAppointmentTimesInput = z.infer<
 const SuggestAppointmentTimesOutputSchema = z.object({
   suggestedTimes: z
     .array(z.string())
-    .describe('An array of suggested appointment times in ISO format.'),
+    .describe('Una matriz de horarios de citas sugeridos en formato ISO.'),
   reasoning: z
     .string()
-    .describe('The reasoning behind the suggested appointment times.'),
+    .describe('El razonamiento detrás de los horarios de cita sugeridos.'),
 });
 export type SuggestAppointmentTimesOutput = z.infer<
   typeof SuggestAppointmentTimesOutputSchema
@@ -50,16 +50,16 @@ const prompt = ai.definePrompt({
   name: 'suggestAppointmentTimesPrompt',
   input: {schema: SuggestAppointmentTimesInputSchema},
   output: {schema: SuggestAppointmentTimesOutputSchema},
-  prompt: `You are an AI assistant that suggests optimal appointment times based on user calendar data and preferences.
+  prompt: `Eres un asistente de IA que sugiere horarios de citas óptimos en función de los datos del calendario y las preferencias del usuario.
 
-  Analyze the following calendar data and user preferences to suggest the best appointment times:
+  Analiza los siguientes datos del calendario y las preferencias del usuario para sugerir los mejores horarios para las citas:
 
-  Calendar Data: {{{calendarData}}}
-  Preferences: {{{preferences}}}
-  Appointment Duration: {{{appointmentDuration}}} minutes
+  Datos del calendario: {{{calendarData}}}
+  Preferencias: {{{preferences}}}
+  Duración de la cita: {{{appointmentDuration}}} minutos
 
-  Provide at least three suggested appointment times, along with a brief explanation of why each time is optimal. The current date is {{now}}.
-  Return the times in ISO format.
+  Proporciona al menos tres horarios de cita sugeridos, junto con una breve explicación de por qué cada horario es óptimo. La fecha actual es {{now}}.
+  Devuelve los horarios en formato ISO.
 `,
 });
 

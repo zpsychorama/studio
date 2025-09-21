@@ -7,8 +7,8 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
         <header>
-            <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-            <p className="text-muted-foreground">Welcome to your business overview.</p>
+            <h1 className="text-3xl font-bold tracking-tight">Panel de control</h1>
+            <p className="text-muted-foreground">Bienvenido a la descripción general de tu negocio.</p>
         </header>
 
         <StatCards />
