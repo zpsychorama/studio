@@ -6,6 +6,7 @@ import {
   BarChart3,
   CalendarDays,
   Settings,
+  Building,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -38,6 +39,11 @@ const menuItems = [
     href: '/calendar',
     icon: CalendarDays,
     label: 'Calendario',
+  },
+  {
+    href: '/companies',
+    icon: Building,
+    label: 'Empresas',
   },
 ];
 

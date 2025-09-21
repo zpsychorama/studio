@@ -1,3 +1,5 @@
+import { isToday } from 'date-fns';
+
 export type Transaction = {
   id: string;
   type: 'revenue' | 'expense';
@@ -14,6 +16,25 @@ export type Appointment = {
   startTime: string;
   endTime:string;
   notes?: string;
+};
+
+export type Module = 'dashboard' | 'reports' | 'calendar' | 'settings';
+
+export type Company = {
+  id: string;
+  name: string;
+  userCount: number;
+  userLimit: number;
+  modules: Record<Module, boolean>;
+};
+
+export type Order = {
+  id: string;
+  companyId: string;
+  date: Date;
+  product: string;
+  quantity: number;
+  status: 'pending' | 'shipped' | 'delivered';
 };
 
 export const transactions: Transaction[] = [
@@ -64,3 +85,28 @@ export const appointments: Appointment[] = [
         notes: 'Discutir el pago del hito.'
     }
 ];
+
+export const companies: Company[] = [
+  { id: 'comp1', name: 'Tech Solutions Inc.', userCount: 8, userLimit: 10, modules: { dashboard: true, reports: true, calendar: true, settings: true } },
+  { id: 'comp2', name: 'Innovate Creations', userCount: 5, userLimit: 5, modules: { dashboard: true, reports: false, calendar: true, settings: false } },
+  { id: 'comp3', name: 'Quantum Logistics', userCount: 12, userLimit: 15, modules: { dashboard: true, reports: true, calendar: false, settings: true } },
+];
+
+export const orders: Order[] = [
+  { id: 'ord1', companyId: 'comp1', date: new Date(), product: 'Laptop Pro', quantity: 5, status: 'pending' },
+  { id: 'ord2', companyId: 'comp1', date: new Date(), product: 'Monitor UltraWide', quantity: 10, status: 'shipped' },
+  { id: 'ord3', companyId: 'comp2', date: new Date(), product: 'Kit de Diseño', quantity: 2, status: 'delivered' },
+  { id: 'ord4', companyId: 'comp3', date: new Date(new Date().setDate(new Date().getDate() - 1)), product: 'Servidor de Datos', quantity: 1, status: 'delivered' },
+  { id: 'ord5', companyId: 'comp1', date: new Date(), product: 'Silla Ergonómica', quantity: 3, status: 'pending' },
+];
+
+export const availableModules: {id: Module, name: string}[] = [
+    { id: 'dashboard', name: 'Panel de Control' },
+    { id: 'reports', name: 'Informes' },
+    { id: 'calendar', name: 'Calendario' },
+    { id: 'settings', name: 'Configuración' },
+]
+
+export const getOrdersForToday = (companyId: string) => {
+    return orders.filter(order => order.companyId === companyId && isToday(order.date));
+}
