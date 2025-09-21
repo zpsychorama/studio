@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Download, Search, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { Download, Search, CheckCircle, XCircle, Clock, Edit } from 'lucide-react';
 import { Input } from '../ui/input';
 
 export function ClientesList({ clients }: { clients: Client[] }) {
@@ -82,6 +82,7 @@ export function ClientesList({ clients }: { clients: Client[] }) {
                 <TableHead>Partner</TableHead>
                 <TableHead className="text-right">Usuarios Web</TableHead>
                 <TableHead className="text-right">Usuarios Contratados</TableHead>
+                <TableHead className="text-center">Acciones</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -102,6 +103,12 @@ export function ClientesList({ clients }: { clients: Client[] }) {
                   <TableCell>{client.partner}</TableCell>
                   <TableCell className="text-right">{client.usuariosWeb}</TableCell>
                   <TableCell className="text-right">{client.usuariosContratados}</TableCell>
+                   <TableCell className="text-center">
+                    <Button variant="ghost" size="icon">
+                      <Edit className="h-4 w-4" />
+                      <span className="sr-only">Editar Cliente</span>
+                    </Button>
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
