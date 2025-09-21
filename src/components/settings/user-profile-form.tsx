@@ -24,14 +24,14 @@ const profileFormSchema = z.object({
   name: z
     .string()
     .min(2, {
-      message: "Name must be at least 2 characters.",
+      message: "El nombre debe tener al menos 2 caracteres.",
     })
     .max(30, {
-      message: "Name must not be longer than 30 characters.",
+      message: "El nombre no debe tener más de 30 caracteres.",
     }),
   email: z
     .string({
-      required_error: "Please select an email to display.",
+      required_error: "Por favor, seleccione un correo electrónico para mostrar.",
     })
     .email(),
 })
@@ -52,16 +52,16 @@ export function UserProfileForm() {
 
   function onSubmit(data: ProfileFormValues) {
     toast({
-      title: "Profile updated!",
-      description: "Your profile information has been successfully updated.",
+      title: "¡Perfil actualizado!",
+      description: "La información de tu perfil se ha actualizado correctamente.",
     })
   }
 
   return (
     <Card>
         <CardHeader>
-            <CardTitle>Profile</CardTitle>
-            <CardDescription>This is how others will see you on the site.</CardDescription>
+            <CardTitle>Perfil</CardTitle>
+            <CardDescription>Así es como te verán los demás en el sitio.</CardDescription>
         </CardHeader>
         <CardContent>
             <Form {...form}>
@@ -71,7 +71,7 @@ export function UserProfileForm() {
                         <Image src="https://picsum.photos/seed/10/200/200" alt="User avatar" width={80} height={80} data-ai-hint="person face" />
                         <AvatarFallback>AU</AvatarFallback>
                     </Avatar>
-                    <Button variant="outline">Change Photo</Button>
+                    <Button variant="outline">Cambiar foto</Button>
                 </div>
 
                 <FormField
@@ -79,12 +79,12 @@ export function UserProfileForm() {
                 name="name"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel>Nombre</FormLabel>
                     <FormControl>
-                        <Input placeholder="Your name" {...field} />
+                        <Input placeholder="Tu nombre" {...field} />
                     </FormControl>
                     <FormDescription>
-                        This is the name that will be displayed on your profile and in emails.
+                        Este es el nombre que se mostrará en tu perfil y en los correos electrónicos.
                     </FormDescription>
                     <FormMessage />
                     </FormItem>
@@ -97,16 +97,16 @@ export function UserProfileForm() {
                     <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                        <Input placeholder="Your email address" {...field} />
+                        <Input placeholder="Tu dirección de correo electrónico" {...field} />
                     </FormControl>
                     <FormDescription>
-                        We will use this email for notifications and login.
+                        Usaremos este correo electrónico para notificaciones e inicio de sesión.
                     </FormDescription>
                     <FormMessage />
                     </FormItem>
                 )}
                 />
-                <Button type="submit">Update profile</Button>
+                <Button type="submit">Actualizar perfil</Button>
             </form>
             </Form>
         </CardContent>
