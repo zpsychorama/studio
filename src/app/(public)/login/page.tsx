@@ -10,7 +10,7 @@ import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 const provider = new GoogleAuthProvider();
-const ALLOWED_DOMAIN = 'gmail.com';
+const ALLOWED_DOMAIN = 'ecci.edu.co';
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
