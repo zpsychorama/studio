@@ -17,7 +17,7 @@ import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Users, PackageX, Calendar as CalendarIcon, LineChart, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig, ChartLegend, ChartLegendContent } from '@/components/ui/chart';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -84,6 +84,7 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
   const userChartData = companies.map(company => ({
     name: company.name.split(' ')[0],
     users: company.userCount,
+    fill: 'var(--color-users)',
   }));
   
   const orderStatusData = (filteredOrders || []).reduce((acc, order) => {
@@ -164,20 +165,27 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
                   <BarChart accessibilityLayer data={userChartData}>
                     <CartesianGrid vertical={false} />
                     <XAxis dataKey="name" tickLine={false} tickMargin={10} axisLine={false} />
-                    <YAxis />
-                    <ChartTooltip content={<ChartTooltipContent />} />
+                    <YAxis tickLine={false} axisLine={false} stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <ChartTooltip 
+                        cursor={false}
+                        content={<ChartTooltipContent indicator="dot" />} 
+                    />
                     <Bar dataKey="users" fill="var(--color-users)" radius={4} />
                   </BarChart>
                 </ChartContainer>
               ) : (
                 <ChartContainer config={orderStatusChartConfig} className="min-h-[200px] w-full">
                   <PieChart accessibilityLayer>
-                    <ChartTooltip content={<ChartTooltipContent nameKey="status" />} />
-                    <Pie data={orderStatusChartData} dataKey="count" nameKey="status" innerRadius={50} outerRadius={80}>
-                       {orderStatusChartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                    <ChartTooltip content={<ChartTooltipContent nameKey="status" hideLabel />} />
+                    <Pie data={orderStatusChartData} dataKey="count" nameKey="status" innerRadius={50} outerRadius={80} >
+                       {orderStatusChartData.map((entry) => (
+                        <Cell key={entry.status} fill={entry.fill} />
                       ))}
                     </Pie>
+                     <ChartLegend
+                        content={<ChartLegendContent nameKey="status" />}
+                        className="-mt-4"
+                    />
                   </PieChart>
                 </ChartContainer>
               )}
@@ -353,4 +361,5 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
       </div>
     </div>
   );
-}
+
+    
