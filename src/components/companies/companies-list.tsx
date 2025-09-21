@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { addDays, format } from 'date-fns';
+import { addDays, format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import type { DateRange } from 'react-day-picker';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts';
