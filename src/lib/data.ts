@@ -38,6 +38,7 @@ export type Order = {
 };
 
 export type Client = {
+    id: string;
     nro: number;
     nombreCliente: string;
     industria: string;
@@ -129,6 +130,7 @@ export const orders: Order[] = [
 
 export const clients: Client[] = [
     { 
+        id: 'cli-1',
         nro: 1, 
         nombreCliente: 'FMC', 
         industria: 'Tecnología', 
@@ -145,6 +147,7 @@ export const clients: Client[] = [
         contacto: { nombre: 'Juan Pérez', cargo: 'Gerente de TI' }
     },
     { 
+        id: 'cli-2',
         nro: 2, 
         nombreCliente: 'G&J', 
         industria: 'Consultoría', 
@@ -161,6 +164,7 @@ export const clients: Client[] = [
         contacto: { nombre: 'Ana García', cargo: 'Directora de Operaciones' }
     },
     { 
+        id: 'cli-3',
         nro: 3, 
         nombreCliente: 'LogiCorp', 
         industria: 'Logística', 
@@ -177,6 +181,7 @@ export const clients: Client[] = [
         contacto: { nombre: 'Carlos Sanchez', cargo: 'Jefe de Logística' }
     },
     { 
+        id: 'cli-4',
         nro: 4, 
         nombreCliente: 'SaludPlus', 
         industria: 'Salud', 
@@ -193,6 +198,7 @@ export const clients: Client[] = [
         contacto: { nombre: 'Lucia Fernández', cargo: 'Directora Médica' }
     },
     { 
+        id: 'cli-5',
         nro: 5, 
         nombreCliente: 'RetailMax', 
         industria: 'Retail', 
@@ -209,6 +215,7 @@ export const clients: Client[] = [
         contacto: { nombre: 'Miguel Torres', cargo: 'Gerente Comercial' }
     },
     { 
+        id: 'cli-6',
         nro: 6, 
         nombreCliente: 'EducaTech', 
         industria: 'Educación', 
@@ -225,6 +232,7 @@ export const clients: Client[] = [
         contacto: { nombre: 'Sofía Rojas', cargo: 'Coordinadora Académica' }
     },
     { 
+        id: 'cli-7',
         nro: 7, 
         nombreCliente: 'ConstruWorld', 
         industria: 'Construcción', 
@@ -241,6 +249,7 @@ export const clients: Client[] = [
         contacto: { nombre: 'Ricardo Morales', cargo: 'Jefe de Obra' }
     },
     {
+        id: 'cli-8',
         nro: 8,
         nombreCliente: 'FinanzasGlobal',
         industria: 'Finanzas',

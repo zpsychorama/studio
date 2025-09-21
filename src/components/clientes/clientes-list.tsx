@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Client } from '@/lib/data';
 import {
   Card,
@@ -18,10 +19,13 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Download, Search, CheckCircle, XCircle, Clock, Edit } from 'lucide-react';
+import { Download, Search, CheckCircle, XCircle, Clock, Edit, Save, X } from 'lucide-react';
 import { Input } from '../ui/input';
 
-export function ClientesList({ clients }: { clients: Client[] }) {
+export function ClientesList({ clients: initialClients }: { clients: Client[] }) {
+  const [clients, setClients] = useState(initialClients);
+  const [editingClientId, setEditingClientId] = useState<string | null>(null);
+  const [editedData, setEditedData] = useState<Partial<Client>>({});
 
   const getStatusVariant = (status: Client['status']) => {
     switch (status) {
@@ -40,7 +44,43 @@ export function ClientesList({ clients }: { clients: Client[] }) {
         default: return null;
     }
   }
+
+  const handleEdit = (client: Client) => {
+    setEditingClientId(client.id);
+    setEditedData(client);
+  };
+
+  const handleCancel = () => {
+    setEditingClientId(null);
+    setEditedData({});
+  };
+
+  const handleSave = (clientId: string) => {
+    // En una aplicación real, aquí llamarías a una API para guardar los datos.
+    // Para esta simulación, actualizaremos el estado local.
+    const updatedClients = clients.map(c => 
+      c.id === clientId ? { ...c, ...editedData } as Client : c
+    );
+    setClients(updatedClients);
+    setEditingClientId(null);
+    setEditedData({});
+    // Aquí podrías mostrar una notificación de éxito.
+  };
   
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    // Manejar campos anidados como el nombre del contacto
+    if (name.startsWith('contacto.')) {
+        const contactField = name.split('.')[1];
+        setEditedData(prev => ({
+            ...prev,
+            contacto: { ...prev.contacto!, [contactField]: value }
+        }));
+    } else {
+        setEditedData(prev => ({ ...prev, [name]: value }));
+    }
+  };
+
   return (
     <div className="space-y-6">
        <Card>
@@ -77,7 +117,7 @@ export function ClientesList({ clients }: { clients: Client[] }) {
                 <TableHead>Industria</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>País</TableHead>
-                <TableHead>Contacto</TableHead>
+                <TableHead>Usuario</TableHead>
                 <TableHead>Cargo</TableHead>
                 <TableHead>Partner</TableHead>
                 <TableHead className="text-right">Usuarios Web</TableHead>
@@ -87,28 +127,71 @@ export function ClientesList({ clients }: { clients: Client[] }) {
             </TableHeader>
             <TableBody>
               {clients.map((client) => (
-                <TableRow key={client.nro}>
-                  <TableCell>{client.nro}</TableCell>
-                  <TableCell className='font-medium'>{client.nombreCliente}</TableCell>
-                  <TableCell>{client.industria}</TableCell>
-                  <TableCell>
-                    <Badge variant={getStatusVariant(client.status)} className="capitalize flex items-center w-fit">
-                        {getStatusIcon(client.status)}
-                        {client.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>{client.pais}</TableCell>
-                  <TableCell>{client.contacto.nombre}</TableCell>
-                  <TableCell>{client.contacto.cargo}</TableCell>
-                  <TableCell>{client.partner}</TableCell>
-                  <TableCell className="text-right">{client.usuariosWeb}</TableCell>
-                  <TableCell className="text-right">{client.usuariosContratados}</TableCell>
-                   <TableCell className="text-center">
-                    <Button variant="ghost" size="icon">
-                      <Edit className="h-4 w-4" />
-                      <span className="sr-only">Editar Cliente</span>
-                    </Button>
-                  </TableCell>
+                <TableRow key={client.id}>
+                    {editingClientId === client.id ? (
+                        <>
+                            <TableCell>{client.nro}</TableCell>
+                            <TableCell>
+                                <Input name="nombreCliente" value={editedData.nombreCliente || ''} onChange={handleInputChange} className="h-8"/>
+                            </TableCell>
+                            <TableCell>
+                                <Input name="industria" value={editedData.industria || ''} onChange={handleInputChange} className="h-8"/>
+                            </TableCell>
+                            <TableCell>{/* El estado no se edita directamente en la tabla */}</TableCell>
+                            <TableCell>
+                                <Input name="pais" value={editedData.pais || ''} onChange={handleInputChange} className="h-8"/>
+                            </TableCell>
+                            <TableCell>
+                                <Input name="contacto.nombre" value={editedData.contacto?.nombre || ''} onChange={handleInputChange} className="h-8"/>
+                            </TableCell>
+                             <TableCell>
+                                <Input name="contacto.cargo" value={editedData.contacto?.cargo || ''} onChange={handleInputChange} className="h-8"/>
+                            </TableCell>
+                            <TableCell>
+                                <Input name="partner" value={editedData.partner || ''} onChange={handleInputChange} className="h-8"/>
+                            </TableCell>
+                            <TableCell>
+                                <Input name="usuariosWeb" type="number" value={editedData.usuariosWeb || ''} onChange={handleInputChange} className="h-8 text-right"/>
+                            </TableCell>
+                            <TableCell>
+                                <Input name="usuariosContratados" type="number" value={editedData.usuariosContratados || ''} onChange={handleInputChange} className="h-8 text-right"/>
+                            </TableCell>
+                            <TableCell className="text-center">
+                                <div className='flex gap-1 justify-center'>
+                                    <Button variant="ghost" size="icon" onClick={() => handleSave(client.id)}>
+                                        <Save className="h-4 w-4 text-green-500" />
+                                    </Button>
+                                    <Button variant="ghost" size="icon" onClick={handleCancel}>
+                                        <X className="h-4 w-4 text-red-500" />
+                                    </Button>
+                                </div>
+                            </TableCell>
+                        </>
+                    ) : (
+                        <>
+                            <TableCell>{client.nro}</TableCell>
+                            <TableCell className='font-medium'>{client.nombreCliente}</TableCell>
+                            <TableCell>{client.industria}</TableCell>
+                            <TableCell>
+                                <Badge variant={getStatusVariant(client.status)} className="capitalize flex items-center w-fit">
+                                    {getStatusIcon(client.status)}
+                                    {client.status}
+                                </Badge>
+                            </TableCell>
+                            <TableCell>{client.pais}</TableCell>
+                            <TableCell>{client.contacto.nombre}</TableCell>
+                            <TableCell>{client.contacto.cargo}</TableCell>
+                            <TableCell>{client.partner}</TableCell>
+                            <TableCell className="text-right">{client.usuariosWeb}</TableCell>
+                            <TableCell className="text-right">{client.usuariosContratados}</TableCell>
+                            <TableCell className="text-center">
+                                <Button variant="ghost" size="icon" onClick={() => handleEdit(client)}>
+                                <Edit className="h-4 w-4" />
+                                <span className="sr-only">Editar Cliente</span>
+                                </Button>
+                            </TableCell>
+                        </>
+                    )}
                 </TableRow>
               ))}
             </TableBody>
