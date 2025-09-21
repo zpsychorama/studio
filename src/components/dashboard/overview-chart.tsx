@@ -1,8 +1,20 @@
 'use client';
 
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
 import { transactions } from '@/lib/data';
+import {
+  ChartContainer,
+  ChartConfig,
+  ChartTooltip,
+  ChartTooltipContent,
+} from '@/components/ui/chart';
 
 const monthlyData = transactions.reduce((acc, t) => {
   const month = new Date(t.date).toLocaleString('es-ES', { month: 'short' });
@@ -19,6 +31,17 @@ const monthlyData = transactions.reduce((acc, t) => {
 
 const chartData = Object.values(monthlyData).reverse();
 
+const chartConfig = {
+  revenue: {
+    label: 'Ingresos',
+    color: 'hsl(var(--chart-1))',
+  },
+  expense: {
+    label: 'Gastos',
+    color: 'hsl(var(--chart-2))',
+  },
+} satisfies ChartConfig;
+
 export function OverviewChart() {
   return (
     <Card>
@@ -27,43 +50,31 @@ export function OverviewChart() {
         <CardDescription>Ingresos mensuales vs. gastos.</CardDescription>
       </CardHeader>
       <CardContent>
-        <ResponsiveContainer width="100%" height={350}>
-          <BarChart data={chartData}>
+        <ChartContainer config={chartConfig} className="min-h-[350px] w-full">
+          <BarChart accessibilityLayer data={chartData}>
+            <CartesianGrid vertical={false} />
             <XAxis
               dataKey="name"
-              stroke="#888888"
-              fontSize={12}
               tickLine={false}
+              tickMargin={10}
               axisLine={false}
+              tickFormatter={(value) => value.slice(0, 3)}
             />
             <YAxis
-              stroke="#888888"
+              stroke="hsl(var(--muted-foreground))"
               fontSize={12}
               tickLine={false}
               axisLine={false}
               tickFormatter={(value) => `$${value}`}
             />
-            <Tooltip
-              contentStyle={{
-                backgroundColor: 'hsl(var(--background))',
-                borderColor: 'hsl(var(--border))',
-                borderRadius: 'var(--radius)',
-              }}
-              cursor={{ fill: 'hsl(var(--muted))' }}
-              formatter={(value, name) => {
-                const currency = new Intl.NumberFormat('en-US', {
-                  style: 'currency',
-                  currency: 'USD',
-                }).format(value as number);
-                if (name === 'revenue') return [currency, 'Ingresos'];
-                if (name === 'expense') return [currency, 'Gastos'];
-                return [currency, name];
-              }}
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="dot" />}
             />
-            <Bar dataKey="revenue" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} name="revenue" />
-            <Bar dataKey="expense" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} name="expense" />
+            <Bar dataKey="revenue" fill="var(--color-revenue)" radius={4} />
+            <Bar dataKey="expense" fill="var(--color-expense)" radius={4} />
           </BarChart>
-        </ResponsiveContainer>
+        </ChartContainer>
       </CardContent>
     </Card>
   );

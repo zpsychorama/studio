@@ -66,24 +66,22 @@ export default function AppSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  tooltip={{
-                    children: item.label,
-                  }}
-                  className={cn(
-                    "justify-start",
-                    pathname === item.href && "bg-sidebar-accent text-sidebar-accent-foreground"
-                  )}
-                >
-                  <a>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </a>
-                </SidebarMenuButton>
-              </Link>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.href}
+                tooltip={{
+                  children: item.label,
+                }}
+                className={cn(
+                  "justify-start",
+                  pathname === item.href && "bg-sidebar-accent text-sidebar-accent-foreground"
+                )}
+              >
+                <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.label}</span>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
@@ -92,22 +90,20 @@ export default function AppSidebar() {
       <SidebarFooter className="flex-col !items-stretch p-2">
         <SidebarMenu>
             <SidebarMenuItem>
-              <Link href="/settings" legacyBehavior passHref>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === '/settings'}
-                  tooltip={{ children: 'Configuración' }}
-                  className={cn(
-                      "justify-start",
-                      pathname === '/settings' && "bg-sidebar-accent text-sidebar-accent-foreground"
-                    )}
-                >
-                  <a>
-                    <Settings />
-                    <span>Configuración</span>
-                  </a>
-                </SidebarMenuButton>
-              </Link>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === '/settings'}
+                tooltip={{ children: 'Configuración' }}
+                className={cn(
+                    "justify-start",
+                    pathname === '/settings' && "bg-sidebar-accent text-sidebar-accent-foreground"
+                  )}
+              >
+                <Link href="/settings">
+                  <Settings />
+                  <span>Configuración</span>
+                </Link>
+              </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>
         <div className="mt-4 flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent">
