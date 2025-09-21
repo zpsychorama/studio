@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { addDays, format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import type { DateRange } from 'react-day-picker';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts';
-import { Company, Order, Module, availableModules, getOrdersByDateRange, orders, companies as initialCompanies } from '@/lib/data';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { Company, Order, Module, availableModules, getOrdersByDateRange, orders } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -15,26 +15,34 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Users, Package, PackageX, Calendar as CalendarIcon } from 'lucide-react';
+import { Users, PackageX, Calendar as CalendarIcon, LineChart, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-const chartConfig = {
-  users: {
-    label: 'Usuarios',
-    color: 'hsl(var(--chart-1))',
-  },
+const userChartConfig = {
+  users: { label: 'Usuarios', color: 'hsl(var(--chart-1))' },
 } satisfies ChartConfig;
 
-export function CompaniesList({ companies: initialCompaniesFromProps, orders: initialOrders }: { companies: Company[]; orders: Order[] }) {
+const orderStatusChartConfig = {
+  pending: { label: 'Pendiente', color: 'hsl(var(--chart-3))' },
+  shipped: { label: 'Enviado', color: 'hsl(var(--chart-4))' },
+  delivered: { label: 'Entregado', color: 'hsl(var(--chart-2))' },
+} satisfies ChartConfig;
+
+export function CompaniesList({ companies: initialCompanies, orders: initialOrders }: { companies: Company[]; orders: Order[] }) {
   const [companies, setCompanies] = useState<Company[]>(initialCompanies);
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(initialCompanies[0] || null);
   const [dateRange, setDateRange] = useState<DateRange | undefined>({
     from: addDays(new Date(), -7),
     to: new Date(),
   });
+  const [isChartOpen, setIsChartOpen] = useState(true);
+  const [chartType, setChartType] = useState<'users' | 'orders'>('users');
+
 
   const handleUserLimitChange = (companyId: string, value: number[]) => {
     const newCompanies = companies.map((c) =>
@@ -77,6 +85,18 @@ export function CompaniesList({ companies: initialCompaniesFromProps, orders: in
     name: company.name.split(' ')[0],
     users: company.userCount,
   }));
+  
+  const orderStatusData = (filteredOrders || []).reduce((acc, order) => {
+    acc[order.status] = (acc[order.status] || 0) + 1;
+    return acc;
+  }, {} as Record<Order['status'], number>);
+
+  const orderStatusChartData = Object.entries(orderStatusData).map(([status, count]) => ({
+    status,
+    count,
+    fill: `var(--color-${status})`,
+  }));
+
 
   return (
     <div className='space-y-6'>
@@ -110,23 +130,61 @@ export function CompaniesList({ companies: initialCompaniesFromProps, orders: in
         </Card>
       </div>
 
-      <Card>
-        <CardHeader>
-            <CardTitle>Distribución de Usuarios</CardTitle>
-            <CardDescription>Comparación de la cantidad de usuarios por empresa.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
-              <BarChart accessibilityLayer data={userChartData}>
-                <CartesianGrid vertical={false} />
-                <XAxis dataKey="name" tickLine={false} tickMargin={10} axisLine={false} />
-                <YAxis />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey="users" fill="var(--color-users)" radius={4} />
-              </BarChart>
-          </ChartContainer>
-        </CardContent>
-      </Card>
+      <Collapsible open={isChartOpen} onOpenChange={setIsChartOpen}>
+        <Card>
+          <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div className="space-y-1.5">
+              <CardTitle>Visualizaciones</CardTitle>
+              <CardDescription>
+                {chartType === 'users' ? 'Distribución de usuarios por empresa.' : 'Estado de los pedidos para la empresa seleccionada.'}
+              </CardDescription>
+            </div>
+            <div className="flex items-center gap-2">
+               <Select value={chartType} onValueChange={(value: 'users' | 'orders') => setChartType(value)}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Seleccionar gráfico" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="users">Distribución de Usuarios</SelectItem>
+                  <SelectItem value="orders">Estado de Pedidos</SelectItem>
+                </SelectContent>
+              </Select>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  <LineChart className="h-4 w-4" />
+                  <span className="sr-only">Toggle chart</span>
+                </Button>
+              </CollapsibleTrigger>
+            </div>
+          </CardHeader>
+          <CollapsibleContent>
+            <CardContent>
+              {chartType === 'users' ? (
+                <ChartContainer config={userChartConfig} className="min-h-[200px] w-full">
+                  <BarChart accessibilityLayer data={userChartData}>
+                    <CartesianGrid vertical={false} />
+                    <XAxis dataKey="name" tickLine={false} tickMargin={10} axisLine={false} />
+                    <YAxis />
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                    <Bar dataKey="users" fill="var(--color-users)" radius={4} />
+                  </BarChart>
+                </ChartContainer>
+              ) : (
+                <ChartContainer config={orderStatusChartConfig} className="min-h-[200px] w-full">
+                  <PieChart accessibilityLayer>
+                    <ChartTooltip content={<ChartTooltipContent nameKey="status" />} />
+                    <Pie data={orderStatusChartData} dataKey="count" nameKey="status" innerRadius={50} outerRadius={80}>
+                       {orderStatusChartData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.fill} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ChartContainer>
+              )}
+            </CardContent>
+          </CollapsibleContent>
+        </Card>
+      </Collapsible>
     
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-1">
