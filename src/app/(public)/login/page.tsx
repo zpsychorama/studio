@@ -45,10 +45,11 @@ export default function LoginPage() {
       });
       router.push('/dashboard');
     } catch (error: any) {
+      console.error(error.code, error.message);
       toast({
         variant: 'destructive',
         title: 'Error al iniciar sesión',
-        description: error.message || 'Credenciales incorrectas. Por favor, inténtalo de nuevo.',
+        description: 'Credenciales incorrectas. Por favor, inténtalo de nuevo.',
       });
     } finally {
       setLoading(false);
@@ -56,7 +57,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Iniciar Sesión</CardTitle>

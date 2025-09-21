@@ -49,18 +49,27 @@ export default function SignupPage() {
       });
       router.push('/dashboard');
     } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Error al registrarse',
-        description: error.message || 'No se pudo crear la cuenta. Por favor, inténtalo de nuevo.',
-      });
+        let description = 'No se pudo crear la cuenta. Por favor, inténtalo de nuevo.';
+        if (error.code === 'auth/email-already-in-use') {
+            description = 'Esta dirección de correo electrónico ya está en uso. Por favor, inicia sesión o utiliza otra.'
+        } else if (error.code === 'auth/weak-password') {
+            description = 'La contraseña es demasiado débil. Debe tener al menos 6 caracteres.'
+        } else if (error.code === 'auth/configuration-not-found') {
+            description = 'Parece que el método de inicio de sesión por correo electrónico no está activado en tu proyecto de Firebase.'
+        }
+        console.error(error.code, error.message);
+        toast({
+            variant: 'destructive',
+            title: 'Error al registrarse',
+            description,
+        });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-muted/40 p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="text-xl">Crear una cuenta</CardTitle>
