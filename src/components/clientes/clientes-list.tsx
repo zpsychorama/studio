@@ -32,7 +32,6 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Download, Search, CheckCircle, XCircle, Clock, Edit, Save, X, Trash2 } from 'lucide-react';
 import { Input } from '../ui/input';
-import { ScrollArea } from '../ui/scroll-area';
 
 export function ClientesList({ clients: initialClients }: { clients: Client[] }) {
   const [clients, setClients] = useState(initialClients);
@@ -121,9 +120,9 @@ export function ClientesList({ clients: initialClients }: { clients: Client[] })
           </div>
       </CardHeader>
       <CardContent>
-          <ScrollArea className="h-[60vh] w-full">
+          <div className="relative h-[60vh] overflow-y-auto">
               <Table>
-                  <TableHeader>
+                  <TableHeader className="sticky top-0 bg-background z-10">
                   <TableRow>
                       <TableHead>Nro.</TableHead>
                       <TableHead>Nombre Cliente</TableHead>
@@ -237,7 +236,7 @@ export function ClientesList({ clients: initialClients }: { clients: Client[] })
                   ))}
                   </TableBody>
               </Table>
-          </ScrollArea>
+          </div>
       </CardContent>
     </Card>
   );
