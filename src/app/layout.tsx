@@ -5,7 +5,7 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'BizBoard - Tu ERP para Pequeñas Empresas',
+  title: 'Movilventas - Tu ERP para Pequeñas Empresas',
   description: 'Un ERP básico para pequeñas empresas con un panel de control que muestra ingresos, gastos y ganancias, además de un calendario para citas.',
 };
 

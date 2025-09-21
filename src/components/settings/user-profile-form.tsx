@@ -41,7 +41,7 @@ type ProfileFormValues = z.infer<typeof profileFormSchema>
 
 const defaultValues: Partial<ProfileFormValues> = {
   name: "Admin User",
-  email: "admin@bizboard.com",
+  email: "admin@movilventas.com",
 }
 
 export function UserProfileForm() {

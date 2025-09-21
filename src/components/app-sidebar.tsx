@@ -7,6 +7,7 @@ import {
   CalendarDays,
   Settings,
   Building,
+  Send,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -45,6 +46,11 @@ const menuItems = [
     icon: Building,
     label: 'Empresas',
   },
+  {
+    href: '/marketing',
+    icon: Send,
+    label: 'Marketing',
+  },
 ];
 
 export default function AppSidebar() {
@@ -57,7 +63,7 @@ export default function AppSidebar() {
             <Rocket className="size-5" />
         </Button>
         <div className="flex flex-col">
-            <h2 className="text-lg font-bold text-sidebar-foreground">BizBoard</h2>
+            <h2 className="text-lg font-bold text-sidebar-foreground">Movilventas</h2>
         </div>
         <SidebarTrigger className="ml-auto" />
       </SidebarHeader>
@@ -113,7 +119,7 @@ export default function AppSidebar() {
             </Avatar>
             <div className='overflow-hidden'>
                 <p className="font-semibold text-sidebar-accent-foreground text-sm truncate">Usuario Admin</p>
-                <p className="text-xs text-muted-foreground truncate">admin@bizboard.com</p>
+                <p className="text-xs text-muted-foreground truncate">admin@movilventas.com</p>
             </div>
         </div>
       </SidebarFooter>
