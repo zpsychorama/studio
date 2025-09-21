@@ -19,6 +19,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { toast } from "@/hooks/use-toast"
 import Image from "next/image"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { ModeToggle } from "@/components/mode-toggle"
 
 const profileFormSchema = z.object({
   name: z
@@ -59,9 +60,12 @@ export function UserProfileForm() {
 
   return (
     <Card>
-        <CardHeader>
-            <CardTitle>Perfil</CardTitle>
-            <CardDescription>Así es como te verán los demás en el sitio.</CardDescription>
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+                <CardTitle>Perfil</CardTitle>
+                <CardDescription>Así es como te verán los demás en el sitio.</CardDescription>
+            </div>
+            <ModeToggle />
         </CardHeader>
         <CardContent>
             <Form {...form}>
