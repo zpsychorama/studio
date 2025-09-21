@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { addDays, format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import type { DateRange } from 'react-day-picker';
@@ -27,21 +27,25 @@ const userChartConfig = {
   users: { label: 'Usuarios', color: 'hsl(var(--chart-1))' },
 } satisfies ChartConfig;
 
-const orderStatusChartConfig = {
+const orderStatusChartConfig: ChartConfig = {
   pending: { label: 'Pendiente', color: 'hsl(var(--chart-3))' },
   shipped: { label: 'Enviado', color: 'hsl(var(--chart-4))' },
   delivered: { label: 'Entregado', color: 'hsl(var(--chart-2))' },
-} satisfies ChartConfig;
+};
 
 export function CompaniesList({ companies: initialCompanies, orders: initialOrders }: { companies: Company[]; orders: Order[] }) {
   const [companies, setCompanies] = useState<Company[]>(initialCompanies);
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(initialCompanies[0] || null);
-  const [dateRange, setDateRange] = useState<DateRange | undefined>({
-    from: addDays(new Date(), -7),
-    to: new Date(),
-  });
+  const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [isChartOpen, setIsChartOpen] = useState(true);
   const [chartType, setChartType] = useState<'users' | 'orders'>('users');
+
+  useEffect(() => {
+    setDateRange({
+      from: addDays(new Date(), -7),
+      to: new Date(),
+    });
+  }, []);
 
 
   const handleUserLimitChange = (companyId: string, value: number[]) => {
@@ -174,7 +178,7 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
                   </BarChart>
                 </ChartContainer>
               ) : (
-                <ChartContainer config={orderStatusChartConfig} className="min-h-[250px] w-full">
+                 <ChartContainer config={orderStatusChartConfig} className="min-h-[250px] w-full aspect-square">
                   <PieChart accessibilityLayer>
                     <ChartTooltip content={<ChartTooltipContent nameKey="status" hideLabel />} />
                     <Pie data={orderStatusChartData} dataKey="count" nameKey="status" innerRadius={60} outerRadius={100} >
@@ -361,8 +365,4 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
       </div>
     </div>
   );
-
-    
 }
-
-    
