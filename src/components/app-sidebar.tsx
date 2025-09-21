@@ -10,6 +10,7 @@ import {
   Send,
   LogOut,
   PanelLeft,
+  Contact,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -43,6 +44,11 @@ const menuItems = [
     href: '/calendar',
     icon: CalendarDays,
     label: 'Calendario',
+  },
+    {
+    href: '/clientes',
+    icon: Contact,
+    label: 'Clientes',
   },
   {
     href: '/companies',

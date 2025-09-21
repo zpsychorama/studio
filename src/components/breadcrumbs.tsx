@@ -14,6 +14,7 @@ const breadcrumbNameMap: { [key: string]: string } = {
   '/companies': 'Empresas',
   '/marketing': 'Marketing',
   '/settings': 'Configuración',
+  '/clientes': 'Clientes',
 };
 
 export default function Breadcrumbs() {

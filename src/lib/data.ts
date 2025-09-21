@@ -18,7 +18,7 @@ export type Appointment = {
   notes?: string;
 };
 
-export type Module = 'dashboard' | 'reports' | 'calendar' | 'settings';
+export type Module = 'dashboard' | 'reports' | 'calendar' | 'settings' | 'clientes';
 
 export type Company = {
   id: string;
@@ -35,6 +35,26 @@ export type Order = {
   product: string;
   quantity: number;
   status: 'pending' | 'shipped' | 'delivered';
+};
+
+export type Client = {
+    nro: number;
+    nombreCliente: string;
+    industria: string;
+    status: 'activo' | 'inactivo' | 'potencial';
+    pais: string;
+    ciudad: string;
+    direccion: string;
+    aplicacionesContratadas: string[];
+    usuariosContratados: number;
+    usuariosWeb: number;
+    usuariosDisponibles: number;
+    integracion: boolean;
+    partner: string;
+    contacto: {
+        nombre: string;
+        cargo: string;
+    };
 };
 
 export const transactions: Transaction[] = [
@@ -87,10 +107,10 @@ export const appointments: Appointment[] = [
 ];
 
 export const companies: Company[] = [
-  { id: 'comp1', name: 'Tech Solutions Inc.', userCount: 8, userLimit: 10, modules: { dashboard: true, reports: true, calendar: true, settings: true } },
-  { id: 'comp2', name: 'Innovate Creations', userCount: 5, userLimit: 5, modules: { dashboard: true, reports: false, calendar: true, settings: false } },
-  { id: 'comp3', name: 'Quantum Logistics', userCount: 12, userLimit: 15, modules: { dashboard: true, reports: true, calendar: false, settings: true } },
-  { id: 'comp4', name: 'Digital Synergies', userCount: 3, userLimit: 5, modules: { dashboard: true, reports: false, calendar: false, settings: false } },
+  { id: 'comp1', name: 'Tech Solutions Inc.', userCount: 8, userLimit: 10, modules: { dashboard: true, reports: true, calendar: true, settings: true, clientes: true } },
+  { id: 'comp2', name: 'Innovate Creations', userCount: 5, userLimit: 5, modules: { dashboard: true, reports: false, calendar: true, settings: false, clientes: true } },
+  { id: 'comp3', name: 'Quantum Logistics', userCount: 12, userLimit: 15, modules: { dashboard: true, reports: true, calendar: false, settings: true, clientes: true } },
+  { id: 'comp4', name: 'Digital Synergies', userCount: 3, userLimit: 5, modules: { dashboard: true, reports: false, calendar: false, settings: false, clientes: false } },
 ];
 
 export const orders: Order[] = [
@@ -107,11 +127,64 @@ export const orders: Order[] = [
   { id: 'ord8', companyId: 'comp3', date: new Date(new Date().setDate(new Date().getDate() - 7)), product: 'Router de Red', quantity: 2, status: 'delivered' },
 ];
 
+export const clients: Client[] = [
+    { 
+        nro: 1, 
+        nombreCliente: 'FMC', 
+        industria: 'Tecnología', 
+        status: 'activo', 
+        pais: 'España', 
+        ciudad: 'Madrid',
+        direccion: 'Calle Falsa 123',
+        aplicacionesContratadas: ['ERP', 'CRM'],
+        usuariosContratados: 50,
+        usuariosWeb: 45,
+        usuariosDisponibles: 5,
+        integracion: true,
+        partner: 'Partner A',
+        contacto: { nombre: 'Juan Pérez', cargo: 'Gerente de TI' }
+    },
+    { 
+        nro: 2, 
+        nombreCliente: 'G&J', 
+        industria: 'Consultoría', 
+        status: 'potencial', 
+        pais: 'México', 
+        ciudad: 'Ciudad de México',
+        direccion: 'Avenida Siempre Viva 742',
+        aplicacionesContratadas: ['CRM'],
+        usuariosContratados: 20,
+        usuariosWeb: 10,
+        usuariosDisponibles: 10,
+        integracion: false,
+        partner: 'Partner B',
+        contacto: { nombre: 'Ana García', cargo: 'Directora de Operaciones' }
+    },
+    { 
+        nro: 3, 
+        nombreCliente: 'LogiCorp', 
+        industria: 'Logística', 
+        status: 'inactivo', 
+        pais: 'Argentina', 
+        ciudad: 'Buenos Aires',
+        direccion: 'Calle Luna, 45',
+        aplicacionesContratadas: ['ERP'],
+        usuariosContratados: 100,
+        usuariosWeb: 98,
+        usuariosDisponibles: 2,
+        integracion: true,
+        partner: 'Partner C',
+        contacto: { nombre: 'Carlos Sanchez', cargo: 'Jefe de Logística' }
+    }
+];
+
+
 export const availableModules: {id: Module, name: string}[] = [
     { id: 'dashboard', name: 'Panel de Control' },
     { id: 'reports', name: 'Informes' },
     { id: 'calendar', name: 'Calendario' },
     { id: 'settings', name: 'Configuración' },
+    { id: 'clientes', name: 'Clientes' },
 ]
 
 export const getOrdersForToday = (companyId: string) => {
