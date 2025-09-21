@@ -1,7 +1,8 @@
+
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { getAuth, onAuthStateChanged, User, signOut as firebaseSignOut } from 'firebase/auth';
+import { onAuthStateChanged, User, signOut as firebaseSignOut } from 'firebase/auth';
 import { useRouter, usePathname } from 'next/navigation';
 import { auth } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -26,19 +27,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
-      
-      const isPublicRoute = publicRoutes.includes(pathname);
-
-      if (!user && !isPublicRoute) {
-        router.push('/login');
-      }
-      if (user && isPublicRoute) {
-        router.push('/dashboard');
-      }
     });
 
     return () => unsubscribe();
-  }, [pathname, router]);
+  }, []);
+
+  useEffect(() => {
+    if (loading) return;
+
+    const isPublicRoute = publicRoutes.includes(pathname);
+
+    if (!user && !isPublicRoute) {
+      router.push('/login');
+    }
+    if (user && isPublicRoute) {
+      router.push('/dashboard');
+    }
+  }, [user, loading, pathname, router]);
 
   const logout = async () => {
     await firebaseSignOut(auth);
@@ -49,9 +54,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   if (loading && !isPublicRoute) {
     return (
         <div className="flex h-screen w-full items-center justify-center">
-            <div className="space-y-4">
-                <Skeleton className="h-12 w-12 rounded-full" />
-                <Skeleton className="h-4 w-[250px]" />
+            <div className="flex flex-col items-center space-y-4">
+                <Skeleton className="h-16 w-16 rounded-full" />
+                <Skeleton className="h-6 w-[250px]" />
                 <Skeleton className="h-4 w-[200px]" />
             </div>
         </div>

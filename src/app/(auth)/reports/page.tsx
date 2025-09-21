@@ -22,9 +22,9 @@ import { Download } from 'lucide-react';
 
 export default function ReportsPage() {
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('es-AR', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'ARS',
     }).format(amount);
   };
 
@@ -49,7 +49,7 @@ export default function ReportsPage() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "bizboard_reports.csv");
+    link.setAttribute("download", "movilventas_informes.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

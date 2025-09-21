@@ -20,9 +20,9 @@ export function RecentTransactions() {
   const recentTransactions = transactions.slice(0, 5);
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('es-AR', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'ARS',
     }).format(amount);
   };
 
