@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { addDays, format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import type { DateRange } from 'react-day-picker';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, PieChart, Pie, Cell, Label as RechartsLabel } from 'recharts';
 import { Company, Order, Module, availableModules, getOrdersByDateRange, orders } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -102,6 +102,8 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
     fill: `var(--color-${status})`,
   }));
 
+  const totalOrders = orderStatusChartData.reduce((acc, curr) => acc + curr.count, 0);
+
 
   return (
     <div className='space-y-6'>
@@ -166,7 +168,7 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
             <CardContent>
               {chartType === 'users' ? (
                 <ChartContainer config={userChartConfig} className="min-h-[250px] w-full">
-                  <BarChart accessibilityLayer data={userChartData}>
+                  <AreaChart accessibilityLayer data={userChartData} margin={{ left: 12, right: 12 }}>
                     <CartesianGrid vertical={false} />
                     <XAxis dataKey="name" tickLine={false} tickMargin={10} axisLine={false} />
                     <YAxis tickLine={false} axisLine={false} stroke="hsl(var(--muted-foreground))" fontSize={12} />
@@ -174,14 +176,19 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
                         cursor={false}
                         content={<ChartTooltipContent indicator="dot" />} 
                     />
-                    <Bar dataKey="users" fill="var(--color-users)" radius={4} />
-                  </BarChart>
+                    <Area dataKey="users" type="natural" fill="var(--color-users)" fillOpacity={0.4} stroke="var(--color-users)" />
+                  </AreaChart>
                 </ChartContainer>
               ) : (
                  <ChartContainer config={orderStatusChartConfig} className="min-h-[250px] w-full aspect-square">
                   <PieChart accessibilityLayer>
                     <ChartTooltip content={<ChartTooltipContent nameKey="status" hideLabel />} />
                     <Pie data={orderStatusChartData} dataKey="count" nameKey="status" innerRadius={60} outerRadius={100} >
+                       <RechartsLabel
+                          value={totalOrders}
+                          position="center"
+                          className="fill-foreground text-3xl font-bold"
+                        />
                        {orderStatusChartData.map((entry) => (
                         <Cell key={`cell-${entry.status}`} fill={entry.fill} />
                       ))}
