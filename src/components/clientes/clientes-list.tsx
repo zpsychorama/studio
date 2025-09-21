@@ -119,6 +119,7 @@ export function ClientesList({ clients: initialClients }: { clients: Client[] })
                 <TableHead>País</TableHead>
                 <TableHead>Usuario</TableHead>
                 <TableHead>Cargo</TableHead>
+                <TableHead>Contraseña</TableHead>
                 <TableHead>Partner</TableHead>
                 <TableHead className="text-right">Usuarios Web</TableHead>
                 <TableHead className="text-right">Usuarios Contratados</TableHead>
@@ -142,10 +143,13 @@ export function ClientesList({ clients: initialClients }: { clients: Client[] })
                                 <Input name="pais" value={editedData.pais || ''} onChange={handleInputChange} className="h-8"/>
                             </TableCell>
                             <TableCell>
-                                <Input name="contacto.nombre" value={editedData.contacto?.nombre || ''} onChange={handleInputChange} className="h-8"/>
+                                <Input name="contacto.usuario" value={editedData.contacto?.usuario || ''} onChange={handleInputChange} className="h-8"/>
                             </TableCell>
                              <TableCell>
                                 <Input name="contacto.cargo" value={editedData.contacto?.cargo || ''} onChange={handleInputChange} className="h-8"/>
+                            </TableCell>
+                             <TableCell>
+                                <Input name="contacto.contrasena" value={editedData.contacto?.contrasena || ''} onChange={handleInputChange} className="h-8"/>
                             </TableCell>
                             <TableCell>
                                 <Input name="partner" value={editedData.partner || ''} onChange={handleInputChange} className="h-8"/>
@@ -179,8 +183,9 @@ export function ClientesList({ clients: initialClients }: { clients: Client[] })
                                 </Badge>
                             </TableCell>
                             <TableCell>{client.pais}</TableCell>
-                            <TableCell>{client.contacto.nombre}</TableCell>
+                            <TableCell>{client.contacto.usuario}</TableCell>
                             <TableCell>{client.contacto.cargo}</TableCell>
+                            <TableCell>{client.contacto.contrasena}</TableCell>
                             <TableCell>{client.partner}</TableCell>
                             <TableCell className="text-right">{client.usuariosWeb}</TableCell>
                             <TableCell className="text-right">{client.usuariosContratados}</TableCell>

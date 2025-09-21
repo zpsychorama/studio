@@ -55,6 +55,8 @@ export type Client = {
     contacto: {
         nombre: string;
         cargo: string;
+        usuario: string;
+        contrasena: string;
     };
 };
 
@@ -144,7 +146,7 @@ export const clients: Client[] = [
         usuariosDisponibles: 5,
         integracion: true,
         partner: 'Partner A',
-        contacto: { nombre: 'Juan Pérez', cargo: 'Gerente de TI' }
+        contacto: { nombre: 'Juan Pérez', cargo: 'Gerente de TI', usuario: 'jperez', contrasena: 'Password123' }
     },
     { 
         id: 'cli-2',
@@ -161,7 +163,7 @@ export const clients: Client[] = [
         usuariosDisponibles: 10,
         integracion: false,
         partner: 'Partner B',
-        contacto: { nombre: 'Ana García', cargo: 'Directora de Operaciones' }
+        contacto: { nombre: 'Ana García', cargo: 'Directora de Operaciones', usuario: 'agarcia', contrasena: 'Ana.G#2024' }
     },
     { 
         id: 'cli-3',
@@ -178,7 +180,7 @@ export const clients: Client[] = [
         usuariosDisponibles: 2,
         integracion: true,
         partner: 'Partner C',
-        contacto: { nombre: 'Carlos Sanchez', cargo: 'Jefe de Logística' }
+        contacto: { nombre: 'Carlos Sanchez', cargo: 'Jefe de Logística', usuario: 'csanchez', contrasena: 'Logi_Corp_Pass' }
     },
     { 
         id: 'cli-4',
@@ -195,7 +197,7 @@ export const clients: Client[] = [
         usuariosDisponibles: 10,
         integracion: true,
         partner: 'Partner A',
-        contacto: { nombre: 'Lucia Fernández', cargo: 'Directora Médica' }
+        contacto: { nombre: 'Lucia Fernández', cargo: 'Directora Médica', usuario: 'lfernandez', contrasena: 'Salud+2023' }
     },
     { 
         id: 'cli-5',
@@ -212,7 +214,7 @@ export const clients: Client[] = [
         usuariosDisponibles: 0,
         integracion: true,
         partner: 'Partner D',
-        contacto: { nombre: 'Miguel Torres', cargo: 'Gerente Comercial' }
+        contacto: { nombre: 'Miguel Torres', cargo: 'Gerente Comercial', usuario: 'mtorres', contrasena: 'MaxRetail!*' }
     },
     { 
         id: 'cli-6',
@@ -229,7 +231,7 @@ export const clients: Client[] = [
         usuariosDisponibles: 30,
         integracion: false,
         partner: 'Partner B',
-        contacto: { nombre: 'Sofía Rojas', cargo: 'Coordinadora Académica' }
+        contacto: { nombre: 'Sofía Rojas', cargo: 'Coordinadora Académica', usuario: 'srojas', contrasena: 'Educa_Tech_21' }
     },
     { 
         id: 'cli-7',
@@ -246,7 +248,7 @@ export const clients: Client[] = [
         usuariosDisponibles: 5,
         integracion: false,
         partner: 'Partner C',
-        contacto: { nombre: 'Ricardo Morales', cargo: 'Jefe de Obra' }
+        contacto: { nombre: 'Ricardo Morales', cargo: 'Jefe de Obra', usuario: 'rmorales', contrasena: 'World@Const' }
     },
     {
         id: 'cli-8',
@@ -263,7 +265,7 @@ export const clients: Client[] = [
         usuariosDisponibles: 5,
         integracion: true,
         partner: 'Partner A',
-        contacto: { nombre: 'Gabriela Rossi', cargo: 'Analista Financiera' }
+        contacto: { nombre: 'Gabriela Rossi', cargo: 'Analista Financiera', usuario: 'grossi', contrasena: 'Global-Fin' }
     }
 ];
 
