@@ -66,7 +66,7 @@ export default function AppSidebar() {
         <Button variant="ghost" size="icon" className="shrink-0 size-10 bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground">
             <Rocket className="size-5" />
         </Button>
-        <div className="flex flex-col">
+        <div className="flex flex-col group-[[data-collapsible=icon]]:hidden">
             <h2 className="text-lg font-bold text-sidebar-foreground">Movilventas</h2>
         </div>
         <SidebarTrigger className="ml-auto hidden sm:flex" />
@@ -106,7 +106,7 @@ export default function AppSidebar() {
                 tooltip={{ children: 'Configuración' }}
                 className={cn(
                     "justify-start",
-                    pathname === '/settings' && "bg-sidebar-accent text-sidebar-accent-foreground"
+                    pathname.startsWith('/settings') && "bg-sidebar-accent text-sidebar-accent-foreground"
                   )}
               >
                 <Link href="/settings">
