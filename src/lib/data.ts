@@ -1,4 +1,4 @@
-import { isToday } from 'date-fns';
+import { isToday, isWithinInterval, startOfDay, endOfDay } from 'date-fns';
 
 export type Transaction = {
   id: string;
@@ -90,14 +90,21 @@ export const companies: Company[] = [
   { id: 'comp1', name: 'Tech Solutions Inc.', userCount: 8, userLimit: 10, modules: { dashboard: true, reports: true, calendar: true, settings: true } },
   { id: 'comp2', name: 'Innovate Creations', userCount: 5, userLimit: 5, modules: { dashboard: true, reports: false, calendar: true, settings: false } },
   { id: 'comp3', name: 'Quantum Logistics', userCount: 12, userLimit: 15, modules: { dashboard: true, reports: true, calendar: false, settings: true } },
+  { id: 'comp4', name: 'Digital Synergies', userCount: 3, userLimit: 5, modules: { dashboard: true, reports: false, calendar: false, settings: false } },
 ];
 
 export const orders: Order[] = [
+  // Pedidos de hoy
   { id: 'ord1', companyId: 'comp1', date: new Date(), product: 'Laptop Pro', quantity: 5, status: 'pending' },
   { id: 'ord2', companyId: 'comp1', date: new Date(), product: 'Monitor UltraWide', quantity: 10, status: 'shipped' },
   { id: 'ord3', companyId: 'comp2', date: new Date(), product: 'Kit de Diseño', quantity: 2, status: 'delivered' },
+  
+  // Pedidos históricos
   { id: 'ord4', companyId: 'comp3', date: new Date(new Date().setDate(new Date().getDate() - 1)), product: 'Servidor de Datos', quantity: 1, status: 'delivered' },
-  { id: 'ord5', companyId: 'comp1', date: new Date(), product: 'Silla Ergonómica', quantity: 3, status: 'pending' },
+  { id: 'ord5', companyId: 'comp1', date: new Date(new Date().setDate(new Date().getDate() - 2)), product: 'Silla Ergonómica', quantity: 3, status: 'delivered' },
+  { id: 'ord6', companyId: 'comp2', date: new Date(new Date().setDate(new Date().getDate() - 3)), product: 'Tableta Gráfica', quantity: 1, status: 'delivered' },
+  { id: 'ord7', companyId: 'comp1', date: new Date(new Date().setDate(new Date().getDate() - 5)), product: 'Teclado Mecánico', quantity: 5, status: 'shipped' },
+  { id: 'ord8', companyId: 'comp3', date: new Date(new Date().setDate(new Date().getDate() - 7)), product: 'Router de Red', quantity: 2, status: 'delivered' },
 ];
 
 export const availableModules: {id: Module, name: string}[] = [
@@ -110,3 +117,10 @@ export const availableModules: {id: Module, name: string}[] = [
 export const getOrdersForToday = (companyId: string) => {
     return orders.filter(order => order.companyId === companyId && isToday(order.date));
 }
+
+export const getOrdersByDateRange = (companyId: string, startDate: Date, endDate: Date) => {
+  return orders.filter(order => 
+    order.companyId === companyId && 
+    isWithinInterval(order.date, { start: startOfDay(startDate), end: endOfDay(endDate) })
+  );
+};
