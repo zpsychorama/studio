@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 const navItems = [
   { name: "Perfil", href: "/settings", icon: User },
-  { name: "Seguridad", href: "/settings/security", icon: Shield, disabled: true },
+  { name: "Seguridad", href: "/settings/security", icon: Shield },
 ];
 
 export function SettingsSidebar() {
@@ -22,7 +22,6 @@ export function SettingsSidebar() {
           key={item.name}
           asChild
           variant="ghost"
-          disabled={item.disabled}
           className={cn(
             "justify-start",
             pathname === item.href && "bg-muted hover:bg-muted"
