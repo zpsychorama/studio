@@ -17,9 +17,20 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Download, Search, CheckCircle, XCircle, Clock, Edit, Save, X } from 'lucide-react';
+import { Download, Search, CheckCircle, XCircle, Clock, Edit, Save, X, Trash2 } from 'lucide-react';
 import { Input } from '../ui/input';
 
 export function ClientesList({ clients: initialClients }: { clients: Client[] }) {
@@ -56,20 +67,21 @@ export function ClientesList({ clients: initialClients }: { clients: Client[] })
   };
 
   const handleSave = (clientId: string) => {
-    // En una aplicación real, aquí llamarías a una API para guardar los datos.
-    // Para esta simulación, actualizaremos el estado local.
     const updatedClients = clients.map(c => 
       c.id === clientId ? { ...c, ...editedData } as Client : c
     );
     setClients(updatedClients);
     setEditingClientId(null);
     setEditedData({});
-    // Aquí podrías mostrar una notificación de éxito.
   };
   
+  const handleDelete = (clientId: string) => {
+    const updatedClients = clients.filter(c => c.id !== clientId);
+    setClients(updatedClients);
+  }
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    // Manejar campos anidados como el nombre del contacto
     if (name.startsWith('contacto.')) {
         const contactField = name.split('.')[1];
         setEditedData(prev => ({
@@ -190,10 +202,33 @@ export function ClientesList({ clients: initialClients }: { clients: Client[] })
                             <TableCell className="text-right">{client.usuariosWeb}</TableCell>
                             <TableCell className="text-right">{client.usuariosContratados}</TableCell>
                             <TableCell className="text-center">
-                                <Button variant="ghost" size="icon" onClick={() => handleEdit(client)}>
-                                <Edit className="h-4 w-4" />
-                                <span className="sr-only">Editar Cliente</span>
-                                </Button>
+                                <div className="flex items-center justify-center">
+                                    <Button variant="ghost" size="icon" onClick={() => handleEdit(client)}>
+                                        <Edit className="h-4 w-4" />
+                                        <span className="sr-only">Editar Cliente</span>
+                                    </Button>
+                                    <AlertDialog>
+                                        <AlertDialogTrigger asChild>
+                                            <Button variant="ghost" size="icon">
+                                                <Trash2 className="h-4 w-4 text-destructive" />
+                                                <span className="sr-only">Eliminar Cliente</span>
+                                            </Button>
+                                        </AlertDialogTrigger>
+                                        <AlertDialogContent>
+                                            <AlertDialogHeader>
+                                            <AlertDialogTitle>¿Estás absolutamente seguro?</AlertDialogTitle>
+                                            <AlertDialogDescription>
+                                                Esta acción no se puede deshacer. Esto eliminará permanentemente
+                                                el cliente y borrará sus datos de nuestros servidores.
+                                            </AlertDialogDescription>
+                                            </AlertDialogHeader>
+                                            <AlertDialogFooter>
+                                            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                            <AlertDialogAction onClick={() => handleDelete(client.id)}>Continuar</AlertDialogAction>
+                                            </AlertDialogFooter>
+                                        </AlertDialogContent>
+                                    </AlertDialog>
+                                </div>
                             </TableCell>
                         </>
                     )}
