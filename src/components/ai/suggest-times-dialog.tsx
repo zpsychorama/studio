@@ -1,0 +1,160 @@
+'use client';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogDescription,
+} from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { BrainCircuit, Loader2, Sparkles, Clock } from 'lucide-react';
+import { suggestAppointmentTimes, SuggestAppointmentTimesOutput } from '@/ai/flows/suggest-appointment-times';
+import { appointments } from '@/lib/data';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { format } from 'date-fns';
+
+const formSchema = z.object({
+  preferences: z.string().min(10, 'Please describe your preferences in more detail.'),
+  appointmentDuration: z.coerce.number().min(5, 'Duration must be at least 5 minutes.'),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+export function SuggestTimesDialog() {
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<SuggestAppointmentTimesOutput | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      preferences: 'Prefers morning slots, but flexible in the afternoon. Avoid lunch hours (12-1pm).',
+      appointmentDuration: 30,
+    },
+  });
+
+  async function handleSuggest(data: FormValues) {
+    setLoading(true);
+    setError(null);
+    setResult(null);
+    try {
+      const calendarData = JSON.stringify(
+        appointments.map(a => ({
+          title: a.title,
+          start: `${format(a.date, 'yyyy-MM-dd')}T${a.startTime}`,
+          end: `${format(a.date, 'yyyy-MM-dd')}T${a.endTime}`,
+        })),
+        null, 2
+      );
+      
+      const response = await suggestAppointmentTimes({ ...data, calendarData });
+      setResult(response);
+    } catch (e: any) {
+      setError(e.message || 'An unexpected error occurred.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button className="w-full">
+          <BrainCircuit className="mr-2" />
+          Suggest Times with AI
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Intelligent Time Suggestions</DialogTitle>
+          <DialogDescription>
+            Let our AI find the perfect slot for your next appointment based on your schedule and preferences.
+          </DialogDescription>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(handleSuggest)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="preferences"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Preferences</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="e.g., mornings preferred, not on weekends" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="appointmentDuration"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Appointment Duration (minutes)</FormLabel>
+                  <FormControl>
+                    <Input type="number" placeholder="e.g., 30" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" disabled={loading} className="w-full">
+              {loading ? <Loader2 className="animate-spin" /> : 'Find a Time'}
+            </Button>
+          </form>
+        </Form>
+        {result && (
+          <div className="mt-4 space-y-4">
+            <Alert>
+              <Sparkles className="h-4 w-4" />
+              <AlertTitle>Suggested Times</AlertTitle>
+              <AlertDescription className="space-y-2 pt-2">
+                <p className="text-sm text-muted-foreground">{result.reasoning}</p>
+                <ul className="space-y-2">
+                  {result.suggestedTimes.map((time, index) => (
+                    <li key={index} className="flex items-center gap-2 p-2 rounded-md bg-muted">
+                        <Clock className="size-4 text-primary" />
+                        <span className="font-medium text-foreground">
+                            {format(new Date(time), "EEE, MMM d, yyyy 'at' h:mm a")}
+                        </span>
+                    </li>
+                  ))}
+                </ul>
+              </AlertDescription>
+            </Alert>
+          </div>
+        )}
+        {error && (
+            <div className="mt-4">
+                <Alert variant="destructive">
+                    <AlertTitle>Error</AlertTitle>
+                    <AlertDescription>{error}</AlertDescription>
+                </Alert>
+            </div>
+        )}
+        <DialogFooter>
+          <Button variant="outline" onClick={() => setOpen(false)}>Close</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
