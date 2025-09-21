@@ -54,8 +54,6 @@ export default function SignupPage() {
             description = 'Esta dirección de correo electrónico ya está en uso. Por favor, inicia sesión o utiliza otra.'
         } else if (error.code === 'auth/weak-password') {
             description = 'La contraseña es demasiado débil. Debe tener al menos 6 caracteres.'
-        } else if (error.code === 'auth/configuration-not-found') {
-            description = 'Parece que el método de inicio de sesión por correo electrónico no está activado en tu proyecto de Firebase.'
         }
         console.error(error.code, error.message);
         toast({
