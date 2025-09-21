@@ -9,6 +9,7 @@ import {
   Building,
   Send,
   LogOut,
+  PanelLeft,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -68,7 +69,7 @@ export default function AppSidebar() {
         <div className="flex flex-col">
             <h2 className="text-lg font-bold text-sidebar-foreground">Movilventas</h2>
         </div>
-        <SidebarTrigger className="ml-auto" />
+        <SidebarTrigger className="ml-auto hidden sm:flex" />
       </SidebarHeader>
 
       <SidebarContent className="p-2">
@@ -114,27 +115,7 @@ export default function AppSidebar() {
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                onClick={logout}
-                tooltip={{ children: 'Cerrar Sesión' }}
-                className="justify-start text-red-500 hover:bg-red-500/10 hover:text-red-500"
-              >
-                <LogOut />
-                <span>Cerrar Sesión</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
         </SidebarMenu>
-        <div className="mt-4 flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent">
-            <Avatar className='size-9'>
-                <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/10/100/100"} data-ai-hint="person face" />
-                <AvatarFallback>{user?.email?.[0].toUpperCase()}</AvatarFallback>
-            </Avatar>
-            <div className='overflow-hidden'>
-                <p className="font-semibold text-sidebar-accent-foreground text-sm truncate">{user?.displayName || 'Usuario'}</p>
-                <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
-            </div>
-        </div>
       </SidebarFooter>
     </Sidebar>
   );
