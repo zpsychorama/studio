@@ -120,123 +120,121 @@ export function ClientesList({ clients: initialClients }: { clients: Client[] })
           </div>
       </CardHeader>
       <CardContent>
-          <div className="relative h-[60vh] overflow-y-auto">
-              <Table>
-                  <TableHeader className="sticky top-0 bg-background z-10">
-                  <TableRow>
-                      <TableHead>Nro.</TableHead>
-                      <TableHead>Nombre Cliente</TableHead>
-                      <TableHead>Industria</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead>País</TableHead>
-                      <TableHead>Usuario</TableHead>
-                      <TableHead>Cargo</TableHead>
-                      <TableHead>Contraseña</TableHead>
-                      <TableHead>Partner</TableHead>
-                      <TableHead className="text-right">Usuarios Web</TableHead>
-                      <TableHead className="text-right">Usuarios Contratados</TableHead>
-                      <TableHead className="text-center">Acciones</TableHead>
+          <Table>
+              <TableHeader>
+              <TableRow>
+                  <TableHead>Nro.</TableHead>
+                  <TableHead>Nombre Cliente</TableHead>
+                  <TableHead>Industria</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>País</TableHead>
+                  <TableHead>Usuario</TableHead>
+                  <TableHead>Cargo</TableHead>
+                  <TableHead>Contraseña</TableHead>
+                  <TableHead>Partner</TableHead>
+                  <TableHead className="text-right">Usuarios Web</TableHead>
+                  <TableHead className="text-right">Usuarios Contratados</TableHead>
+                  <TableHead className="text-center">Acciones</TableHead>
+              </TableRow>
+              </TableHeader>
+              <TableBody>
+              {clients.map((client) => (
+                  <TableRow key={client.id}>
+                      {editingClientId === client.id ? (
+                          <>
+                              <TableCell>{client.nro}</TableCell>
+                              <TableCell>
+                                  <Input name="nombreCliente" value={editedData.nombreCliente || ''} onChange={handleInputChange} className="h-8"/>
+                              </TableCell>
+                              <TableCell>
+                                  <Input name="industria" value={editedData.industria || ''} onChange={handleInputChange} className="h-8"/>
+                              </TableCell>
+                              <TableCell>{/* El estado no se edita directamente en la tabla */}</TableCell>
+                              <TableCell>
+                                  <Input name="pais" value={editedData.pais || ''} onChange={handleInputChange} className="h-8"/>
+                              </TableCell>
+                              <TableCell>
+                                  <Input name="contacto.usuario" value={editedData.contacto?.usuario || ''} onChange={handleInputChange} className="h-8"/>
+                              </TableCell>
+                              <TableCell>
+                                  <Input name="contacto.cargo" value={editedData.contacto?.cargo || ''} onChange={handleInputChange} className="h-8"/>
+                              </TableCell>
+                              <TableCell>
+                                  <Input name="contacto.contrasena" value={editedData.contacto?.contrasena || ''} onChange={handleInputChange} className="h-8"/>
+                              </TableCell>
+                              <TableCell>
+                                  <Input name="partner" value={editedData.partner || ''} onChange={handleInputChange} className="h-8"/>
+                              </TableCell>
+                              <TableCell>
+                                  <Input name="usuariosWeb" type="number" value={editedData.usuariosWeb || ''} onChange={handleInputChange} className="h-8 text-right"/>
+                              </TableCell>
+                              <TableCell>
+                                  <Input name="usuariosContratados" type="number" value={editedData.usuariosContratados || ''} onChange={handleInputChange} className="h-8 text-right"/>
+                              </TableCell>
+                              <TableCell className="text-center">
+                                  <div className='flex gap-1 justify-center'>
+                                      <Button variant="ghost" size="icon" onClick={() => handleSave(client.id)}>
+                                          <Save className="h-4 w-4 text-green-500" />
+                                      </Button>
+                                      <Button variant="ghost" size="icon" onClick={handleCancel}>
+                                          <X className="h-4 w-4 text-red-500" />
+                                      </Button>
+                                  </div>
+                              </TableCell>
+                          </>
+                      ) : (
+                          <>
+                              <TableCell>{client.nro}</TableCell>
+                              <TableCell className='font-medium'>{client.nombreCliente}</TableCell>
+                              <TableCell>{client.industria}</TableCell>
+                              <TableCell>
+                                  <Badge variant={getStatusVariant(client.status)} className="capitalize flex items-center w-fit">
+                                      {getStatusIcon(client.status)}
+                                      {client.status}
+                                  </Badge>
+                              </TableCell>
+                              <TableCell>{client.pais}</TableCell>
+                              <TableCell>{client.contacto.usuario}</TableCell>
+                              <TableCell>{client.contacto.cargo}</TableCell>
+                              <TableCell>{client.contacto.contrasena}</TableCell>
+                              <TableCell>{client.partner}</TableCell>
+                              <TableCell className="text-right">{client.usuariosWeb}</TableCell>
+                              <TableCell className="text-right">{client.usuariosContratados}</TableCell>
+                              <TableCell className="text-center">
+                                  <div className="flex items-center justify-center">
+                                      <Button variant="ghost" size="icon" onClick={() => handleEdit(client)}>
+                                          <Edit className="h-4 w-4" />
+                                          <span className="sr-only">Editar Cliente</span>
+                                      </Button>
+                                      <AlertDialog>
+                                          <AlertDialogTrigger asChild>
+                                              <Button variant="ghost" size="icon">
+                                                  <Trash2 className="h-4 w-4 text-destructive" />
+                                                  <span className="sr-only">Eliminar Cliente</span>
+                                              </Button>
+                                          </AlertDialogTrigger>
+                                          <AlertDialogContent>
+                                              <AlertDialogHeader>
+                                              <AlertDialogTitle>¿Estás absolutamente seguro?</AlertDialogTitle>
+                                              <AlertDialogDescription>
+                                                  Esta acción no se puede deshacer. Esto eliminará permanentemente
+                                                  el cliente y borrará sus datos de nuestros servidores.
+                                              </AlertDialogDescription>
+                                              </AlertDialogHeader>
+                                              <AlertDialogFooter>
+                                              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                              <AlertDialogAction onClick={() => handleDelete(client.id)}>Continuar</AlertDialogAction>
+                                              </AlertDialogFooter>
+                                          </AlertDialogContent>
+                                      </AlertDialog>
+                                  </div>
+                              </TableCell>
+                          </>
+                      )}
                   </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                  {clients.map((client) => (
-                      <TableRow key={client.id}>
-                          {editingClientId === client.id ? (
-                              <>
-                                  <TableCell>{client.nro}</TableCell>
-                                  <TableCell>
-                                      <Input name="nombreCliente" value={editedData.nombreCliente || ''} onChange={handleInputChange} className="h-8"/>
-                                  </TableCell>
-                                  <TableCell>
-                                      <Input name="industria" value={editedData.industria || ''} onChange={handleInputChange} className="h-8"/>
-                                  </TableCell>
-                                  <TableCell>{/* El estado no se edita directamente en la tabla */}</TableCell>
-                                  <TableCell>
-                                      <Input name="pais" value={editedData.pais || ''} onChange={handleInputChange} className="h-8"/>
-                                  </TableCell>
-                                  <TableCell>
-                                      <Input name="contacto.usuario" value={editedData.contacto?.usuario || ''} onChange={handleInputChange} className="h-8"/>
-                                  </TableCell>
-                                  <TableCell>
-                                      <Input name="contacto.cargo" value={editedData.contacto?.cargo || ''} onChange={handleInputChange} className="h-8"/>
-                                  </TableCell>
-                                  <TableCell>
-                                      <Input name="contacto.contrasena" value={editedData.contacto?.contrasena || ''} onChange={handleInputChange} className="h-8"/>
-                                  </TableCell>
-                                  <TableCell>
-                                      <Input name="partner" value={editedData.partner || ''} onChange={handleInputChange} className="h-8"/>
-                                  </TableCell>
-                                  <TableCell>
-                                      <Input name="usuariosWeb" type="number" value={editedData.usuariosWeb || ''} onChange={handleInputChange} className="h-8 text-right"/>
-                                  </TableCell>
-                                  <TableCell>
-                                      <Input name="usuariosContratados" type="number" value={editedData.usuariosContratados || ''} onChange={handleInputChange} className="h-8 text-right"/>
-                                  </TableCell>
-                                  <TableCell className="text-center">
-                                      <div className='flex gap-1 justify-center'>
-                                          <Button variant="ghost" size="icon" onClick={() => handleSave(client.id)}>
-                                              <Save className="h-4 w-4 text-green-500" />
-                                          </Button>
-                                          <Button variant="ghost" size="icon" onClick={handleCancel}>
-                                              <X className="h-4 w-4 text-red-500" />
-                                          </Button>
-                                      </div>
-                                  </TableCell>
-                              </>
-                          ) : (
-                              <>
-                                  <TableCell>{client.nro}</TableCell>
-                                  <TableCell className='font-medium'>{client.nombreCliente}</TableCell>
-                                  <TableCell>{client.industria}</TableCell>
-                                  <TableCell>
-                                      <Badge variant={getStatusVariant(client.status)} className="capitalize flex items-center w-fit">
-                                          {getStatusIcon(client.status)}
-                                          {client.status}
-                                      </Badge>
-                                  </TableCell>
-                                  <TableCell>{client.pais}</TableCell>
-                                  <TableCell>{client.contacto.usuario}</TableCell>
-                                  <TableCell>{client.contacto.cargo}</TableCell>
-                                  <TableCell>{client.contacto.contrasena}</TableCell>
-                                  <TableCell>{client.partner}</TableCell>
-                                  <TableCell className="text-right">{client.usuariosWeb}</TableCell>
-                                  <TableCell className="text-right">{client.usuariosContratados}</TableCell>
-                                  <TableCell className="text-center">
-                                      <div className="flex items-center justify-center">
-                                          <Button variant="ghost" size="icon" onClick={() => handleEdit(client)}>
-                                              <Edit className="h-4 w-4" />
-                                              <span className="sr-only">Editar Cliente</span>
-                                          </Button>
-                                          <AlertDialog>
-                                              <AlertDialogTrigger asChild>
-                                                  <Button variant="ghost" size="icon">
-                                                      <Trash2 className="h-4 w-4 text-destructive" />
-                                                      <span className="sr-only">Eliminar Cliente</span>
-                                                  </Button>
-                                              </AlertDialogTrigger>
-                                              <AlertDialogContent>
-                                                  <AlertDialogHeader>
-                                                  <AlertDialogTitle>¿Estás absolutamente seguro?</AlertDialogTitle>
-                                                  <AlertDialogDescription>
-                                                      Esta acción no se puede deshacer. Esto eliminará permanentemente
-                                                      el cliente y borrará sus datos de nuestros servidores.
-                                                  </AlertDialogDescription>
-                                                  </AlertDialogHeader>
-                                                  <AlertDialogFooter>
-                                                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                                                  <AlertDialogAction onClick={() => handleDelete(client.id)}>Continuar</AlertDialogAction>
-                                                  </AlertDialogFooter>
-                                              </AlertDialogContent>
-                                          </AlertDialog>
-                                      </div>
-                                  </TableCell>
-                              </>
-                          )}
-                      </TableRow>
-                  ))}
-                  </TableBody>
-              </Table>
-          </div>
+              ))}
+              </TableBody>
+          </Table>
       </CardContent>
     </Card>
   );
