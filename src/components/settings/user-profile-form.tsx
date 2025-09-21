@@ -23,6 +23,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Separator } from "@/components/ui/separator"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { useAuth } from "@/hooks/use-auth"
 
 const profileFormSchema = z.object({
   name: z
@@ -43,14 +44,16 @@ const profileFormSchema = z.object({
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>
 
-const defaultValues: Partial<ProfileFormValues> = {
-  name: "Admin User",
-  email: "admin@movilventas.com",
-  font: "inter",
-}
 
 export function UserProfileForm() {
+    const { user } = useAuth();
     const [font, setFont] = React.useState('inter');
+
+    const defaultValues: Partial<ProfileFormValues> = {
+        name: user?.displayName || "",
+        email: user?.email || "",
+        font: "inter",
+    }
 
     React.useEffect(() => {
         document.body.classList.remove('font-inter', 'font-roboto');
@@ -62,6 +65,16 @@ export function UserProfileForm() {
     defaultValues,
     mode: "onChange",
   })
+  
+  React.useEffect(() => {
+    if (user) {
+        form.reset({
+            name: user.displayName || "",
+            email: user.email || "",
+            font: "inter",
+        })
+    }
+  }, [user, form])
 
   function onSubmit(data: ProfileFormValues) {
     toast({
@@ -85,8 +98,8 @@ export function UserProfileForm() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 <div className="flex items-center space-x-4">
                     <Avatar className="h-20 w-20">
-                        <Image src="https://picsum.photos/seed/10/200/200" alt="User avatar" width={80} height={80} data-ai-hint="person face" />
-                        <AvatarFallback>AU</AvatarFallback>
+                        <Image src={user?.photoURL || "https://picsum.photos/seed/10/200/200"} alt="User avatar" width={80} height={80} data-ai-hint="person face" />
+                        <AvatarFallback>{user?.email?.[0].toUpperCase()}</AvatarFallback>
                     </Avatar>
                     <Button variant="outline">Cambiar foto</Button>
                 </div>
@@ -114,10 +127,10 @@ export function UserProfileForm() {
                     <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                        <Input placeholder="Tu dirección de correo electrónico" {...field} />
+                        <Input placeholder="Tu dirección de correo electrónico" {...field} readOnly disabled/>
                     </FormControl>
                     <FormDescription>
-                        Usaremos este correo electrónico para notificaciones e inicio de sesión.
+                        Usaremos este correo electrónico para notificaciones e inicio de sesión. No se puede cambiar.
                     </FormDescription>
                     <FormMessage />
                     </FormItem>

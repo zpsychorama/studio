@@ -8,6 +8,7 @@ import {
   Settings,
   Building,
   Send,
+  LogOut,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -24,6 +25,7 @@ import {
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/hooks/use-auth';
 
 const menuItems = [
   {
@@ -55,6 +57,7 @@ const menuItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
 
   return (
     <Sidebar variant="sidebar" collapsible="icon" className="border-r">
@@ -111,15 +114,25 @@ export default function AppSidebar() {
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                onClick={logout}
+                tooltip={{ children: 'Cerrar Sesión' }}
+                className="justify-start text-red-500 hover:bg-red-500/10 hover:text-red-500"
+              >
+                <LogOut />
+                <span>Cerrar Sesión</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
         </SidebarMenu>
         <div className="mt-4 flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent">
             <Avatar className='size-9'>
-                <AvatarImage src="https://picsum.photos/seed/10/100/100" data-ai-hint="person face" />
-                <AvatarFallback>AD</AvatarFallback>
+                <AvatarImage src={user?.photoURL || "https://picsum.photos/seed/10/100/100"} data-ai-hint="person face" />
+                <AvatarFallback>{user?.email?.[0].toUpperCase()}</AvatarFallback>
             </Avatar>
             <div className='overflow-hidden'>
-                <p className="font-semibold text-sidebar-accent-foreground text-sm truncate">Usuario Admin</p>
-                <p className="text-xs text-muted-foreground truncate">admin@movilventas.com</p>
+                <p className="font-semibold text-sidebar-accent-foreground text-sm truncate">{user?.displayName || 'Usuario'}</p>
+                <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
             </div>
         </div>
       </SidebarFooter>

@@ -42,6 +42,12 @@ export default function MarketingPage() {
 
   const watchBody = form.watch('body');
 
+  useEffect(() => {
+    handlePreview();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [watchBody]);
+
+
   async function handleSendEmail(data: FormValues) {
     setLoading(true);
     try {
