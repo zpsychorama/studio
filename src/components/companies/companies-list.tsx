@@ -22,7 +22,7 @@ interface CompaniesListProps {
 
 export function CompaniesList({ companies: initialCompanies, orders }: CompaniesListProps) {
   const [companies, setCompanies] = useState<Company[]>(initialCompanies);
-  const [selectedCompany, setSelectedCompany] = useState<Company | null>(companies[0] || null);
+  const [selectedCompany, setSelectedCompany] = useState<Company | null>(initialCompanies[0] || null);
 
   const handleUserLimitChange = (companyId: string, value: number[]) => {
     const newCompanies = companies.map((c) =>
