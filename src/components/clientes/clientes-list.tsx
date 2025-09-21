@@ -79,7 +79,9 @@ export function ClientesList({ clients }: { clients: Client[] }) {
                 <TableHead>País</TableHead>
                 <TableHead>Contacto</TableHead>
                 <TableHead>Cargo</TableHead>
-                <TableHead className="text-right">Usuarios</TableHead>
+                <TableHead>Partner</TableHead>
+                <TableHead className="text-right">Usuarios Web</TableHead>
+                <TableHead className="text-right">Usuarios Contratados</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -97,7 +99,9 @@ export function ClientesList({ clients }: { clients: Client[] }) {
                   <TableCell>{client.pais}</TableCell>
                   <TableCell>{client.contacto.nombre}</TableCell>
                   <TableCell>{client.contacto.cargo}</TableCell>
-                  <TableCell className="text-right">{client.usuariosWeb} / {client.usuariosContratados}</TableCell>
+                  <TableCell>{client.partner}</TableCell>
+                  <TableCell className="text-right">{client.usuariosWeb}</TableCell>
+                  <TableCell className="text-right">{client.usuariosContratados}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
