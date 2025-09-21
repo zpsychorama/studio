@@ -86,13 +86,22 @@ export default function AppSidebar() {
       <SidebarFooter className="flex-col !items-stretch p-2">
         <SidebarMenu>
             <SidebarMenuItem>
+              <Link href="/settings" legacyBehavior passHref>
                 <SidebarMenuButton
-                    className="justify-start"
-                    tooltip={{ children: 'Settings' }}
+                  asChild
+                  isActive={pathname === '/settings'}
+                  tooltip={{ children: 'Settings' }}
+                  className={cn(
+                      "justify-start",
+                      pathname === '/settings' && "bg-sidebar-accent text-sidebar-accent-foreground"
+                    )}
                 >
+                  <a>
                     <Settings />
                     <span>Settings</span>
+                  </a>
                 </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
         </SidebarMenu>
         <div className="mt-4 flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent">
