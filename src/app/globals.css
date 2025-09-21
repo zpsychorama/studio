@@ -2,8 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+  .font-roboto {
+    font-family: 'Roboto', sans-serif;
+  }
 }
 
 @layer base {
@@ -59,7 +64,7 @@ body {
     --accent-foreground: 0 0% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
-    --border: 222 84% 20%;
+    --border: 222 84% 15%;
     --input: 222 84% 15%;
     --ring: 224 100% 58%;
     --chart-1: 224 100% 58%;

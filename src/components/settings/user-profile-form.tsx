@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
+import React from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -20,6 +21,8 @@ import { toast } from "@/hooks/use-toast"
 import Image from "next/image"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { ModeToggle } from "@/components/mode-toggle"
+import { Separator } from "@/components/ui/separator"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 const profileFormSchema = z.object({
   name: z
@@ -35,6 +38,7 @@ const profileFormSchema = z.object({
       required_error: "Por favor, seleccione un correo electrónico para mostrar.",
     })
     .email(),
+  font: z.string(),
 })
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>
@@ -42,9 +46,17 @@ type ProfileFormValues = z.infer<typeof profileFormSchema>
 const defaultValues: Partial<ProfileFormValues> = {
   name: "Admin User",
   email: "admin@movilventas.com",
+  font: "inter",
 }
 
 export function UserProfileForm() {
+    const [font, setFont] = React.useState('inter');
+
+    React.useEffect(() => {
+        document.body.classList.remove('font-inter', 'font-roboto');
+        document.body.classList.add(`font-${font}`);
+    }, [font]);
+    
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues,
@@ -55,7 +67,8 @@ export function UserProfileForm() {
     toast({
       title: "¡Perfil actualizado!",
       description: "La información de tu perfil se ha actualizado correctamente.",
-    })
+    });
+    setFont(data.font);
   }
 
   return (
@@ -110,6 +123,35 @@ export function UserProfileForm() {
                     </FormItem>
                 )}
                 />
+
+                <Separator />
+
+                <FormField
+                  control={form.control}
+                  name="font"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Fuente de la Aplicación</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecciona una fuente" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="inter">Inter</SelectItem>
+                          <SelectItem value="roboto">Roboto</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormDescription>
+                        Elige la tipografía que prefieras para la interfaz.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+
                 <Button type="submit">Actualizar perfil</Button>
             </form>
             </Form>
