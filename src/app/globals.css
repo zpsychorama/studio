@@ -59,8 +59,8 @@ body {
     --accent-foreground: 0 0% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
-    --border: 222 84% 10%;
-    --input: 222 84% 10%;
+    --border: 222 84% 15%;
+    --input: 222 84% 15%;
     --ring: 224 100% 58%;
     --chart-1: 224 100% 58%;
     --chart-2: 262 83% 63%;
@@ -73,7 +73,7 @@ body {
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 222 84% 8%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 222 84% 10%;
+    --sidebar-border: 222 84% 15%;
     --sidebar-ring: 224 100% 58%;
   }
 }
