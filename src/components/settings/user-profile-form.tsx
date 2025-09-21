@@ -98,7 +98,7 @@ export function UserProfileForm() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 <div className="flex items-center space-x-4">
                     <Avatar className="h-20 w-20">
-                        <Image src={user?.photoURL || "https://picsum.photos/seed/10/200/200"} alt="User avatar" width={80} height={80} data-ai-hint="person face" />
+                        {user?.photoURL && <Image src={user.photoURL} alt="User avatar" width={80} height={80} data-ai-hint="person face" />}
                         <AvatarFallback>{user?.email?.[0].toUpperCase()}</AvatarFallback>
                     </Avatar>
                     <Button variant="outline">Cambiar foto</Button>
