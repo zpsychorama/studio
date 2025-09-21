@@ -161,7 +161,7 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
           <CollapsibleContent>
             <CardContent>
               {chartType === 'users' ? (
-                <ChartContainer config={userChartConfig} className="min-h-[200px] w-full">
+                <ChartContainer config={userChartConfig} className="min-h-[250px] w-full">
                   <BarChart accessibilityLayer data={userChartData}>
                     <CartesianGrid vertical={false} />
                     <XAxis dataKey="name" tickLine={false} tickMargin={10} axisLine={false} />
@@ -174,12 +174,12 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
                   </BarChart>
                 </ChartContainer>
               ) : (
-                <ChartContainer config={orderStatusChartConfig} className="min-h-[200px] w-full">
+                <ChartContainer config={orderStatusChartConfig} className="min-h-[250px] w-full">
                   <PieChart accessibilityLayer>
                     <ChartTooltip content={<ChartTooltipContent nameKey="status" hideLabel />} />
-                    <Pie data={orderStatusChartData} dataKey="count" nameKey="status" innerRadius={50} outerRadius={80} >
+                    <Pie data={orderStatusChartData} dataKey="count" nameKey="status" innerRadius={60} outerRadius={100} >
                        {orderStatusChartData.map((entry) => (
-                        <Cell key={entry.status} fill={entry.fill} />
+                        <Cell key={`cell-${entry.status}`} fill={entry.fill} />
                       ))}
                     </Pie>
                      <ChartLegend
@@ -361,5 +361,8 @@ export function CompaniesList({ companies: initialCompanies, orders: initialOrde
       </div>
     </div>
   );
+
+    
+}
 
     
